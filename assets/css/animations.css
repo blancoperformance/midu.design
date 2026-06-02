@@ -1,0 +1,113 @@
+/* Efeito: Word-by-word blur reveal */
+.word-reveal {
+  display: inline-block;
+  overflow: hidden;
+}
+.word-reveal .word {
+  display: inline-block;
+  opacity: 0.001;
+  filter: blur(4px);
+  transform: translateY(10px);
+  transition: opacity 0.85s cubic-bezier(0.11, 0.06, 0.18, 1),
+              filter 0.85s cubic-bezier(0.11, 0.06, 0.18, 1),
+              transform 0.85s cubic-bezier(0.11, 0.06, 0.18, 1);
+  margin-right: 0.25em;
+}
+.word-reveal.active .word {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+/* Efeito: 3D Rotation headings */
+.rotate-3d-container {
+  overflow: hidden;
+  perspective: 1000px;
+}
+.rotate-3d-primary {
+  transform: translateY(100px) rotate(5deg);
+  transform-origin: 0% 50%;
+  transition: transform 1.2s cubic-bezier(0.11, 0.06, 0.18, 1);
+}
+.rotate-3d-secondary {
+  transform: translateY(100px) rotate(-5deg);
+  transform-origin: 100% 50%;
+  transition: transform 1.2s cubic-bezier(0.11, 0.06, 0.18, 1);
+}
+.rotate-3d-primary.active,
+.rotate-3d-secondary.active {
+  transform: translateY(0) rotate(0deg);
+}
+
+/* Efeito: Scroll-triggered section reveal */
+.scroll-reveal-box {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 1s cubic-bezier(0.11, 0.06, 0.18, 1),
+              transform 1s cubic-bezier(0.11, 0.06, 0.18, 1);
+}
+.scroll-reveal-box.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Efeito: Shimmer text effect */
+.shimmer-text-container {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  user-select: none;
+}
+.shimmer-bg {
+  color: rgba(255, 255, 255, 0.25);
+}
+.shimmer-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: #ffffff;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #fff, transparent);
+  -webkit-mask-size: 200% 100%;
+  mask-image: linear-gradient(90deg, transparent, #fff, transparent);
+  mask-size: 200% 100%;
+  animation: shimmer-anim 3s infinite linear;
+}
+@keyframes shimmer-anim {
+  0% {
+    -webkit-mask-position: -150% 0;
+    mask-position: -150% 0;
+  }
+  100% {
+    -webkit-mask-position: 150% 0;
+    mask-position: 150% 0;
+  }
+}
+
+/* Timeline animada das curvas Framer Appear */
+.timeline-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+.timeline-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent-red), var(--color-accent-orange));
+  width: 0%;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.timeline-progress.active {
+  animation: progress-fill linear forwards;
+}
+
+@keyframes progress-fill {
+  to {
+    width: 100%;
+  }
+}

@@ -1,0 +1,5129 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>Blanco Performance · Design System</title>
+  <meta name="description"
+    content="Documentação viva do sistema de design da Midu Studio — tokens, tipografia, componentes, layout, motion e efeitos avançados." />
+
+  <!-- ═══════════════════════════════════════════════════════════════
+     FONTS — @font-face exatas extraídas de index.html / nova.html
+     ═══════════════════════════════════════════════════════════════ -->
+  <style>
+    @font-face {
+      font-family: "Switzer Regular";
+      src: url("https://framerusercontent.com/assets/TFbCCMACTX44EWzG1gSMdiTrudc.woff2");
+      font-display: swap;
+      font-style: normal;
+      font-weight: 400
+    }
+
+    @font-face {
+      font-family: "Switzer Medium";
+      src: url("https://framerusercontent.com/assets/ZuxgRWcbOzLJ9BaP7VEUtPsugA.woff2");
+      font-display: swap;
+      font-style: normal;
+      font-weight: 500
+    }
+
+    @font-face {
+      font-family: "Switzer Semibold";
+      src: url("https://framerusercontent.com/assets/8L9xMEWV2fMyx9aQBt4XznhFPcg.woff2");
+      font-display: swap;
+      font-style: normal;
+      font-weight: 600
+    }
+
+    @font-face {
+      font-family: "Switzer Bold";
+      src: url("https://framerusercontent.com/assets/4GSjcFO8LyfcubfHlDdcgG7Sec.woff2");
+      font-display: swap;
+      font-style: normal;
+      font-weight: 700
+    }
+
+    @font-face {
+      font-family: "Switzer Italic";
+      src: url("https://framerusercontent.com/assets/hNpdgm0f3DmDYwrdKPnR2X5rfc.woff2");
+      font-display: swap;
+      font-style: italic;
+      font-weight: 400
+    }
+
+    @font-face {
+      font-family: "Switzer Bold Italic";
+      src: url("https://framerusercontent.com/assets/z7C4j4NwJHsdtcu6XpzIdXiztA.woff2");
+      font-display: swap;
+      font-style: italic;
+      font-weight: 700
+    }
+
+    @font-face {
+      font-family: "Switzer Black Italic";
+      src: url("https://framerusercontent.com/assets/NfFAfRdLnqKvPKjfD4dzLlnp3K4.woff2");
+      font-style: normal;
+      font-weight: 900
+    }
+
+    @font-face {
+      font-family: "PP Neue Montreal Medium";
+      src: url("https://framerusercontent.com/assets/6uIfYl8bnz9kOy3KOuV7PxhFPhA.woff2");
+      font-display: swap;
+      font-style: normal;
+      font-weight: 500
+    }
+
+    @font-face {
+      font-family: "PP Neue Montreal Bold";
+      src: url("https://framerusercontent.com/assets/wa1QQCb6cXOn2xBXS059rEsCfsc.woff2");
+      font-display: swap;
+      font-style: normal;
+      font-weight: 700
+    }
+
+    @font-face {
+      font-family: "Instrument Serif";
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7M.woff2) format('woff2')
+    }
+  </style>
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════════
+   CSS CUSTOM PROPERTIES — tokens canônicos da Midu
+   ═══════════════════════════════════════════════════════════════ */
+    :root {
+      --bg: #050505;
+      --s1: #0d0d0d;
+      --s2: #151515;
+      --s2a: rgba(21, 21, 21, .8);
+      --s3: #1c1c1c;
+      --white: #ffffff;
+      --black: #030303;
+      --red: #ff0022;
+      --orange: #ff7d4e;
+      --border: rgba(255, 255, 255, .08);
+      --border-dash: rgba(255, 255, 255, .15);
+      --zinc-400: #a1a1aa;
+      --zinc-500: #71717a;
+      --zinc-600: #52525b;
+      --zinc-700: #3f3f46;
+      --zinc-800: #27272a;
+      --zinc-900: #18181b;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);
+
+      --nav-h: 80px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   BASE RESET
+   ═══════════════════════════════════════════════════════════════ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--white);
+      font-family: "Switzer Regular", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p {
+      margin: 0
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    ::selection {
+      background: rgba(255, 0, 34, .28);
+      color: #fff
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg)
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--zinc-800);
+      border-radius: 3px
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--zinc-700)
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   PROGRESSIVE GRADIENT BLUR — extraído linha a linha do design-system2.html
+   8 camadas de backdrop-filter com masks escalonadas
+   ═══════════════════════════════════════════════════════════════ */
+    .gradient-blur {
+      position: fixed;
+      z-index: 40;
+      inset: 0 0 auto 0;
+      height: 120px;
+      pointer-events: none;
+    }
+
+    .gradient-blur>div,
+    .gradient-blur::before,
+    .gradient-blur::after {
+      position: absolute;
+      inset: 0
+    }
+
+    .gradient-blur::before {
+      content: "";
+      z-index: 1;
+      backdrop-filter: blur(.5px);
+      mask: linear-gradient(to top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 12.5%, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 0) 37.5%)
+    }
+
+    .gradient-blur>div:nth-of-type(1) {
+      z-index: 2;
+      backdrop-filter: blur(1px);
+      mask: linear-gradient(to top, rgba(0, 0, 0, 0) 12.5%, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 1) 37.5%, rgba(0, 0, 0, 0) 50%)
+    }
+
+    .gradient-blur>div:nth-of-type(2) {
+      z-index: 3;
+      backdrop-filter: blur(2px);
+      mask: linear-gradient(to top, rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 1) 37.5%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 62.5%)
+    }
+
+    .gradient-blur>div:nth-of-type(3) {
+      z-index: 4;
+      backdrop-filter: blur(4px);
+      mask: linear-gradient(to top, rgba(0, 0, 0, 0) 37.5%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 1) 62.5%, rgba(0, 0, 0, 0) 75%)
+    }
+
+    .gradient-blur>div:nth-of-type(4) {
+      z-index: 5;
+      backdrop-filter: blur(8px);
+      mask: linear-gradient(to top, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 1) 62.5%, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 0) 87.5%)
+    }
+
+    .gradient-blur>div:nth-of-type(5) {
+      z-index: 6;
+      backdrop-filter: blur(16px);
+      mask: linear-gradient(to top, rgba(0, 0, 0, 0) 62.5%, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 1) 87.5%, rgba(0, 0, 0, 0) 100%)
+    }
+
+    .gradient-blur>div:nth-of-type(6) {
+      z-index: 7;
+      backdrop-filter: blur(32px);
+      mask: linear-gradient(to top, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 1) 87.5%, rgba(0, 0, 0, 1) 100%)
+    }
+
+    .gradient-blur::after {
+      content: "";
+      z-index: 8;
+      backdrop-filter: blur(64px);
+      mask: linear-gradient(to top, rgba(0, 0, 0, 0) 87.5%, rgba(0, 0, 0, 1) 100%)
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   GRADIENT BORDER — mask-composite:exclude (design-system2.html)
+   ═══════════════════════════════════════════════════════════════ */
+    [data-border]::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      padding: 1px;
+      border-radius: inherit;
+      background: var(--bgrad, linear-gradient(135deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0), rgba(255, 255, 255, .1)));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   KEYFRAMES — todos os usados pelo site
+   ═══════════════════════════════════════════════════════════════ */
+    @keyframes fadeSlideIn {
+      0% {
+        opacity: 0;
+        transform: translateY(32px) scale(.98);
+        filter: blur(8px)
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0px)
+      }
+    }
+
+    @keyframes fadeSlideInLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-24px);
+        filter: blur(4px)
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+        filter: blur(0px)
+      }
+    }
+
+    @keyframes fadeSlideInRight {
+      0% {
+        opacity: 0;
+        transform: translateX(24px);
+        filter: blur(4px)
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+        filter: blur(0px)
+      }
+    }
+
+    @keyframes spinConic {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    @keyframes shimmerSweep {
+      to {
+        background-position: 200% center
+      }
+    }
+
+    @keyframes pulseGlow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 8px rgba(255, 0, 34, .4)
+      }
+
+      50% {
+        box-shadow: 0 0 24px rgba(255, 0, 34, .9), 0 0 48px rgba(255, 0, 34, .3)
+      }
+    }
+
+    @keyframes marquee {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    @keyframes bgNoise {
+      0% {
+        transform: translate(0, 0)
+      }
+
+      25% {
+        transform: translate(-2px, 2px)
+      }
+
+      50% {
+        transform: translate(2px, -2px)
+      }
+
+      75% {
+        transform: translate(-1px, 1px)
+      }
+
+      100% {
+        transform: translate(0, 0)
+      }
+    }
+
+    @keyframes heroFloat {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-14px)
+      }
+    }
+
+    @keyframes borderPulse {
+
+      0%,
+      100% {
+        border-color: rgba(255, 0, 34, .3)
+      }
+
+      50% {
+        border-color: rgba(255, 0, 34, .8)
+      }
+    }
+
+    @keyframes counterUp {
+      from {
+        transform: translateY(40px);
+        opacity: 0
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1
+      }
+    }
+
+    @keyframes typewriter {
+      from {
+        width: 0
+      }
+
+      to {
+        width: 100%
+      }
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scale(.85);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    @keyframes rotateIn {
+      from {
+        transform: rotate(-6deg) scale(.95);
+        opacity: 0
+      }
+
+      to {
+        transform: rotate(0deg) scale(1);
+        opacity: 1
+      }
+    }
+
+    @keyframes dashMove {
+      to {
+        stroke-dashoffset: -1000
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   IntersectionObserver — .anim-up, .anim-left, .anim-right
+   ═══════════════════════════════════════════════════════════════ */
+    .anim-up,
+    .anim-left,
+    .anim-right,
+    .anim-scale,
+    .anim-rotate {
+      opacity: 0;
+      animation-play-state: paused !important;
+      animation-fill-mode: both !important;
+      animation-duration: .9s !important;
+      animation-timing-function: var(--ease-out-expo) !important;
+    }
+
+    .anim-up {
+      animation-name: fadeSlideIn !important
+    }
+
+    .anim-left {
+      animation-name: fadeSlideInLeft !important
+    }
+
+    .anim-right {
+      animation-name: fadeSlideInRight !important
+    }
+
+    .anim-scale {
+      animation-name: scaleIn !important
+    }
+
+    .anim-rotate {
+      animation-name: rotateIn !important
+    }
+
+    .in-view {
+      opacity: 1;
+      animation-play-state: running !important
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   CURSOR PERSONALIZADO — círculo seguidor
+   ═══════════════════════════════════════════════════════════════ */
+    #cursor-dot,
+    #cursor-ring {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: opacity .25s;
+    }
+
+    #cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--red);
+      transition: transform .1s var(--ease-snap), background .2s
+    }
+
+    #cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, .35);
+      transition: transform .22s var(--ease-out-expo), width .2s, height .2s, border-color .2s
+    }
+
+    body:hover #cursor-dot {
+      opacity: 1
+    }
+
+    body.cursor-hover #cursor-ring {
+      width: 56px;
+      height: 56px;
+      border-color: rgba(255, 0, 34, .6)
+    }
+
+    body.cursor-hover #cursor-dot {
+      transform: translate(-50%, -50%) scale(0)
+    }
+
+    @media (pointer:coarse) {
+
+      #cursor-dot,
+      #cursor-ring {
+        display: none
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   NAVBAR — framer-1idgykz: position:fixed; top:0; padding:25px 40px
+   ═══════════════════════════════════════════════════════════════ */
+    .ds-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      /* framer-1idgykz: opacity:0.001; transform:translateY(40px) — Framer anima para opacity:1; transform:none */
+      animation: navSlideIn .8s var(--ease-out-expo) .2s both;
+      transition: padding .4s var(--ease-out-expo), background .4s;
+    }
+
+    @keyframes navSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-15px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .ds-nav.scrolled {
+      padding: 14px 40px;
+      background: rgba(5, 5, 5, .85);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ds-nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5px;
+      width: 16px;
+      height: 16px;
+    }
+
+    .logo-grid div:nth-child(1) {
+      background: var(--red)
+    }
+
+    .logo-grid div:nth-child(2) {
+      background: var(--zinc-700)
+    }
+
+    .logo-grid div:nth-child(3) {
+      background: var(--zinc-800)
+    }
+
+    .logo-grid div:nth-child(4) {
+      background: var(--white);
+      box-shadow: 0 0 12px rgba(255, 255, 255, .5)
+    }
+
+    .logo-wordmark {
+      font-family: "Switzer Medium", sans-serif;
+      font-size: 18px;
+      color: var(--white);
+      letter-spacing: -.02em;
+    }
+
+    .ds-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* framer-c857R .framer-1lxw3rv: overflow:hidden; gap:40px; width:45px
+   framer-c857R .framer-1rm1etr: position:absolute; top:50%; left:0
+   framer-c857R .framer-ykrfj6:  position:absolute; top:141%; left:0
+   Hover → translateY shift: active text sobe, idle text desce (vertical marquee nav) */
+    .ds-nav-link {
+      font-family: "Switzer Medium", sans-serif;
+      font-size: 13px;
+      color: var(--zinc-500);
+      text-decoration: none;
+      position: relative;
+      padding: 6px 0;
+      letter-spacing: -.01em;
+      overflow: hidden;
+      height: 1.4em;
+      display: inline-flex;
+      align-items: center;
+      transition: color .2s;
+    }
+
+    /* Texto ativo (topo) */
+    .ds-nav-link .nl-top {
+      display: block;
+      position: relative;
+      transition: transform .32s var(--ease-out-expo);
+    }
+
+    /* Texto duplicado (baixo — sobe no hover) */
+    .ds-nav-link .nl-btm {
+      display: block;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      color: var(--white);
+      transition: transform .32s var(--ease-out-expo);
+    }
+
+    .ds-nav-link:hover .nl-top {
+      transform: translateY(-100%)
+    }
+
+    .ds-nav-link:hover .nl-btm {
+      transform: translateY(-100%)
+    }
+
+    .ds-nav-link:hover {
+      color: var(--white)
+    }
+
+    /* fallback para links sem .nl-top/.nl-btm */
+    .ds-nav-link:not(:has(.nl-top))::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--red);
+      transition: width .28s var(--ease-out-expo);
+    }
+
+    .ds-nav-link:not(:has(.nl-top)):hover::after {
+      width: 100%
+    }
+
+    .ds-nav-badge {
+      font-family: monospace;
+      font-size: 9px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--zinc-700);
+      border: 1px solid var(--zinc-800);
+      padding: 2px 6px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════════════════════════════ */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: clamp(120px, 18vh, 200px);
+      padding-bottom: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Noise texture overlay */
+    .hero-noise {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: .03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      animation: bgNoise 8s steps(1) infinite;
+    }
+
+    /* Grid background */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+      -webkit-mask: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+    }
+
+    /* Hero gradient mask — framer-16c4q0v: background:linear-gradient(#ff030000 0%,#ff0022ad 60%,#ff7d4e 85%) */
+    .hero-gradient {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 65vh;
+      background: linear-gradient(180deg, #ff030000 0%, #ff0022ad 60%, #ff7d4e 85%);
+      -webkit-mask: url("https://framerusercontent.com/images/XJkFKYfJg9SiGrVSMFwaiNdkZo.svg?width=1360&height=413") 50%/cover no-repeat;
+      -webkit-mask-type: luminance;
+      mask: url("https://framerusercontent.com/images/XJkFKYfJg9SiGrVSMFwaiNdkZo.svg?width=1360&height=413") 50%/cover no-repeat luminance;
+      pointer-events: none;
+      opacity: .7;
+      z-index: 1;
+    }
+
+    /* Onda de fumaça — framer-1idwrlc: mix-blend-mode:color-dodge; position:absolute; bottom:20px
+   framer-17hixuc: radial-gradient(56% 156% at 47.1% 1.9%,#fff0 0%,#d9b6b6 100%) + mix-blend-mode:darken */
+    .hero-wave-smoke {
+      position: absolute;
+      bottom: 0;
+      left: 40px;
+      right: 40px;
+      z-index: 2;
+      pointer-events: none;
+      mix-blend-mode: color-dodge;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Camada darken — radial branco rosado + máscara SVG onda */
+    .hero-wave-darken {
+      aspect-ratio: 3.29298;
+      width: 100%;
+      mix-blend-mode: darken;
+      background: radial-gradient(56% 156% at 47.1% 1.9%, #fff0 0%, #d9b6b6 100%);
+      -webkit-mask: url(https://framerusercontent.com/images/XJkFKYfJg9SiGrVSMFwaiNdkZo.svg?width=1360&height=413) 50%/cover no-repeat;
+      -webkit-mask-type: luminance;
+      mask: url(https://framerusercontent.com/images/XJkFKYfJg9SiGrVSMFwaiNdkZo.svg?width=1360&height=413) 50%/cover no-repeat luminance;
+      opacity: .55;
+      animation: waveBreath 8s ease-in-out infinite;
+    }
+
+    @keyframes waveBreath {
+
+      0%,
+      100% {
+        opacity: .55;
+        transform: scaleX(1)
+      }
+
+      50% {
+        opacity: .75;
+        transform: scaleX(1.03)
+      }
+    }
+
+    /* Red radial glow behind hero */
+    .hero-radial-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(255, 0, 34, .18) 0%, transparent 70%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 1200px;
+      width: 100%;
+      padding: 0 40px;
+    }
+
+    /* pill badge */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 9999px;
+      margin-bottom: 36px;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .12);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: background .3s, transform .25s var(--ease-out-expo), border-color .3s;
+      font-family: "Switzer Medium", sans-serif;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .7);
+      animation: fadeSlideIn .9s var(--ease-out-expo) .4s both;
+    }
+
+    .hero-badge:hover {
+      background: rgba(255, 255, 255, .12);
+      border-color: rgba(255, 0, 34, .4);
+      transform: scale(1.04)
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+      animation: pulseGlow 2.2s ease-in-out infinite
+    }
+
+    /* h1 — words with variable opacity, gradient text */
+    .hero-h1 {
+      font-family: "Switzer Medium", sans-serif;
+      font-size: clamp(52px, 8.5vw, 106px);
+      line-height: 1.0;
+      letter-spacing: -.04em;
+      text-align: center;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .2em;
+    }
+
+    .hw {
+      display: inline-block;
+      animation: fadeSlideIn .9s var(--ease-out-expo) both
+    }
+
+    .hw span {
+      background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, .45) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+
+    .hw.dim span {
+      opacity: .5
+    }
+
+    /* instrument serif accent */
+    .inst-accent {
+      font-family: "Instrument Serif", serif;
+      font-style: italic
+    }
+
+    /* subtitle */
+    .hero-sub {
+      font-family: "Switzer Regular", sans-serif;
+      font-size: clamp(15px, 1.6vw, 20px);
+      color: var(--zinc-400);
+      line-height: 1.55;
+      letter-spacing: -.02em;
+      text-align: center;
+      max-width: 680px;
+      margin-bottom: 48px;
+      animation: fadeSlideIn .9s var(--ease-out-expo) 1.0s both;
+    }
+
+    /* CTA row */
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeSlideIn .9s var(--ease-out-expo) 1.2s both;
+      margin-bottom: 64px;
+    }
+
+    /* Marquee de logos / tecnologias */
+    .marquee-wrap {
+      width: 100%;
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      position: relative;
+      z-index: 10;
+      mask: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+      -webkit-mask: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 48px;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused
+    }
+
+    .marquee-item {
+      font-family: "Switzer Medium", sans-serif;
+      font-size: 13px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--zinc-700);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .marquee-item::before {
+      content: "✦";
+      color: var(--red);
+      font-size: 8px
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   SECTION LAYOUT
+   ═══════════════════════════════════════════════════════════════ */
+    .section {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 100px 40px;
+    }
+
+    .section-sm {
+      padding: 60px 40px
+    }
+
+    .section-label {
+      font-family: "Switzer Medium", sans-serif;
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .section-label::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--red)
+    }
+
+    .section-title {
+      font-family: "Switzer Medium", sans-serif;
+      font-size: clamp(28px, 3.5vw, 42px);
+      letter-spacing: -.03em;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    /* divider linha dashed full-width */
+    .divider {
+      width: 100%;
+      height: 1px;
+      border: none;
+      background: repeating-linear-gradient(90deg,
+          rgba(255, 255, 255, .12) 0px, rgba(255, 255, 255, .12) 6px,
+          transparent 6px, transparent 12px);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   DASHBOARD TRIO — hero row pattern (flex-1 : flex-1.6 : flex-1)
+   ═══════════════════════════════════════════════════════════════ */
+    .dash-row {
+      display: flex;
+      gap: 16px;
+      width: 100%;
+      min-height: 520px;
+      position: relative;
+    }
+
+    @media(max-width:1024px) {
+      .dash-row {
+        flex-direction: column
+      }
+    }
+
+    .dash-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: border-color .4s var(--ease-out-expo), box-shadow .4s;
+    }
+
+    .dash-box:hover {
+      border-color: rgba(255, 255, 255, .15);
+      box-shadow: inset 0 0 60px rgba(255, 0, 34, .03);
+    }
+
+    .dash-box--status {
+      flex: 1;
+      padding: 32px
+    }
+
+    .dash-box--feature {
+      flex: 1.6;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between
+    }
+
+    .dash-box--caps {
+      flex: 1;
+      display: flex;
+      flex-direction: column
+    }
+
+    /* corner accent brackets */
+    .c-tl,
+    .c-tr,
+    .c-bl,
+    .c-br {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+    }
+
+    .c-tl {
+      top: 0;
+      left: 0;
+      border-top: 1px solid var(--red);
+      border-left: 1px solid var(--red)
+    }
+
+    .c-tr {
+      top: 0;
+      right: 0;
+      border-top: 1px solid var(--red);
+      border-right: 1px solid var(--red)
+    }
+
+    .c-bl {
+      bottom: 0;
+      left: 0;
+      border-bottom: 1px solid var(--red);
+      border-left: 1px solid var(--red)
+    }
+
+    .c-br {
+      bottom: 0;
+      right: 0;
+      border-bottom: 1px solid var(--red);
+      border-right: 1px solid var(--red)
+    }
+
+    /* status indicators */
+    .status-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    .status-tag {
+      font-family: monospace;
+      font-size: 10px;
+      color: var(--red);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .status-dots {
+      display: flex;
+      gap: 5px
+    }
+
+    .status-dot {
+      width: 5px;
+      height: 5px
+    }
+
+    .status-dot.live {
+      background: var(--red);
+      animation: pulseGlow 2s ease-in-out infinite
+    }
+
+    .status-dot.off {
+      background: var(--zinc-800)
+    }
+
+    /* capability rows */
+    .cap-row {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: background .22s;
+    }
+
+    .cap-row:last-child {
+      border-bottom: none
+    }
+
+    .cap-row:hover {
+      background: rgba(255, 255, 255, .022)
+    }
+
+    .cap-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--red);
+      transform: translateX(-100%);
+      transition: transform .18s var(--ease-out-expo);
+    }
+
+    .cap-row:hover .cap-bar {
+      transform: translateX(0)
+    }
+
+    .cap-num {
+      font-family: monospace;
+      font-size: 9px;
+      color: var(--zinc-700);
+      letter-spacing: .1em;
+      margin-bottom: 3px;
+      display: block;
+      transition: color .18s;
+    }
+
+    .cap-row:hover .cap-num {
+      color: var(--red)
+    }
+
+    .cap-title {
+      font-family: "Switzer Regular", sans-serif;
+      font-size: 16px;
+      color: var(--white);
+      transition: transform .3s var(--ease-out-expo);
+    }
+
+    .cap-row:hover .cap-title {
+      transform: translateX(6px)
+    }
+
+    .cap-icon {
+      color: var(--zinc-700);
+      transition: color .2s, transform .3s var(--ease-out-expo);
+    }
+
+    .cap-row:hover .cap-icon {
+      color: var(--red);
+      transform: rotate(-45deg)
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   BOTÕES — todos os tipos usados no site
+   ═══════════════════════════════════════════════════════════════ */
+
+    /* Primary white — height:48px; border-radius:20px; background:white */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 22px;
+      background: var(--white);
+      color: var(--black);
+      font-family: "Switzer Medium", sans-serif;
+      font-size: 15px;
+      letter-spacing: -.01em;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      transition: transform .2s var(--ease-out-expo), opacity .2s, box-shadow .3s;
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .3), transparent);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .btn-primary:hover {
+      transform: scale(.97);
+      box-shadow: 0 0 40px rgba(255, 255, 255, .15)
+    }
+
+    .btn-primary:hover::after {
+      opacity: 1
+    }
+
+    .btn-primary:active {
+      transform: scale(.94)
+    }
+
+    /* framer-tJ0Fg hover: box-shadow:0 0 20px 5px rgba(255,43,43,.X) — usado no NavbarCTA */
+    .btn-primary.glow-hover:hover {
+      box-shadow: 0 0 20px 5px rgba(255, 43, 43, .22)
+    }
+
+    /* Blur White — rgba(255,255,255,.1) + backdrop-filter:blur(10px) */
+    .btn-blur-w {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 22px;
+      background: rgba(255, 255, 255, .1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--white);
+      font-family: "Switzer Medium", sans-serif;
+      font-size: 15px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      cursor: pointer;
+      transition: background .3s, border-color .3s, transform .2s var(--ease-out-expo), box-shadow .3s;
+    }
+
+    .btn-blur-w:hover {
+      background: rgba(255, 255, 255, .18);
+      border-color: rgba(255, 255, 255, .22);
+      transform: scale(.97);
+      box-shadow: 0 0 40px rgba(255, 255, 255, .08);
+    }
+
+    .btn-blur-w:active {
+      transform: scale(.94)
+    }
+
+    /* Blur Black — rgba(0,0,0,.07) — usado em seções de fundo claro */
+    .btn-blur-b {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 22px;
+      background: rgba(0, 0, 0, .07);
+      color: var(--black);
+      font-family: "Switzer Medium", sans-serif;
+      font-size: 15px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      transition: background .3s, transform .2s var(--ease-out-expo);
+    }
+
+    .btn-blur-b:hover {
+      background: rgba(0, 0, 0, .14);
+      transform: scale(.97)
+    }
+
+    .btn-blur-b:active {
+      transform: scale(.94)
+    }
+
+    /* Outline Red */
+    .btn-outline-red {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 22px;
+      background: transparent;
+      color: var(--red);
+      font-family: "Switzer Semibold", sans-serif;
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      border: 1px solid var(--red);
+      cursor: pointer;
+      transition: background .25s, color .25s, transform .2s var(--ease-out-expo), box-shadow .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-outline-red::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--red);
+      transform: translateY(101%);
+      transition: transform .3s var(--ease-out-expo);
+    }
+
+    .btn-outline-red:hover {
+      color: var(--white);
+      box-shadow: 0 0 30px rgba(255, 0, 34, .3)
+    }
+
+    .btn-outline-red:hover::before {
+      transform: translateY(0)
+    }
+
+    .btn-outline-red span {
+      position: relative;
+      z-index: 1
+    }
+
+    .btn-outline-red:active {
+      transform: scale(.96)
+    }
+
+    /* Aura Button — conic-gradient spin + radial glow (design-system2.html) */
+    .btn-aura {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 180px;
+      height: 50px;
+      padding: 0 24px;
+      background: rgba(255, 255, 255, .04);
+      border: none;
+      cursor: pointer;
+      outline: none;
+      overflow: hidden;
+      transition: transform .1s;
+    }
+
+    .btn-aura:active {
+      transform: scale(.96)
+    }
+
+    .btn-aura .gd {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      opacity: 1;
+      background: radial-gradient(15% 50% at 50% 100%, #fff 0%, rgba(255, 255, 255, 0) 100%);
+      filter: blur(15px);
+      transition: opacity 1200ms ease-in-out
+    }
+
+    .btn-aura:hover .gd {
+      opacity: 0
+    }
+
+    .btn-aura .gh {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(60.6% 50% at 50% 100%, #fff 0%, rgba(255, 255, 255, 0) 100%);
+      filter: blur(18px);
+      transition: opacity 1200ms ease-in-out
+    }
+
+    .btn-aura:hover .gh {
+      opacity: 1
+    }
+
+    .btn-aura .sd {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      opacity: 1;
+      background: radial-gradient(10.7% 50% at 50% 100%, #fff 0%, rgba(255, 255, 255, 0) 100%);
+      transition: opacity 1200ms ease-in-out
+    }
+
+    .btn-aura:hover .sd {
+      opacity: 0
+    }
+
+    .btn-aura .sh {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(60.1% 50% at 50% 100%, #fff 0%, rgba(255, 255, 255, 0) 100%);
+      transition: opacity 1200ms ease-in-out
+    }
+
+    .btn-aura:hover .sh {
+      opacity: 1
+    }
+
+    .btn-aura .cw {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      overflow: hidden
+    }
+
+    .btn-aura .ci {
+      position: absolute;
+      inset: -300%;
+      animation: spinConic 4s linear infinite;
+      background: conic-gradient(from 90deg at 50% 50%, transparent 0%, transparent 90%, #fff 100%)
+    }
+
+    .btn-aura .fi {
+      position: absolute;
+      inset: 1px;
+      background: #000
+    }
+
+    .btn-aura .lb {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Switzer Medium", sans-serif;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, .5)
+    }
+
+    /* Spin Red Button */
+    .btn-spin {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 180px;
+      height: 50px;
+      padding: 0 24px;
+      background: rgba(255, 255, 255, .04);
+      border: none;
+      cursor: pointer;
+      outline: none;
+      overflow: hidden;
+      transition: transform .1s;
+    }
+
+    .btn-spin:active {
+      transform: scale(.96)
+    }
+
+    .btn-spin .sc {
+      position: absolute;
+      inset: -100%;
+      animation: spinConic 3s linear infinite;
+      background: conic-gradient(from 90deg at 50% 50%, transparent 0%, transparent 75%, var(--red) 100%);
+      opacity: 0;
+      transition: opacity .3s
+    }
+
+    .btn-spin:hover .sc {
+      opacity: 1
+    }
+
+    .btn-spin .bs {
+      position: absolute;
+      inset: 0;
+      background: var(--zinc-800);
+      transition: opacity .3s
+    }
+
+    .btn-spin:hover .bs {
+      opacity: 0
+    }
+
+    .btn-spin .bi {
+      position: absolute;
+      inset: 1px;
+      background: #000;
+      z-index: 10
+    }
+
+    .btn-spin .rh {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      background: radial-gradient(50% 50% at 50% 100%, rgba(255, 0, 34, .2) 0%, transparent 100%);
+      transition: opacity .5s
+    }
+
+    .btn-spin:hover .rh {
+      opacity: 1
+    }
+
+    .btn-spin .lb {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Switzer Medium", sans-serif;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #fff
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   TOKEN CARDS — color swatches
+   ═══════════════════════════════════════════════════════════════ */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px
+    }
+
+    .swatch {
+      border: 1px solid var(--border);
+      background: var(--s1);
+      overflow: hidden;
+      transition: border-color .25s, transform .25s var(--ease-out-expo);
+      cursor: default;
+    }
+
+    .swatch:hover {
+      border-color: rgba(255, 255, 255, .18);
+      transform: translateY(-3px)
+    }
+
+    .swatch-chip {
+      height: 80px;
+      width: 100%
+    }
+
+    .swatch-info {
+      padding: 14px 16px
+    }
+
+    .swatch-name {
+      font-family: monospace;
+      font-size: 11px;
+      color: var(--zinc-400);
+      letter-spacing: .06em;
+      margin-bottom: 4px
+    }
+
+    .swatch-token {
+      font-family: monospace;
+      font-size: 10px;
+      color: var(--zinc-600)
+    }
+
+    .swatch-hex {
+      font-family: monospace;
+      font-size: 9px;
+      color: var(--zinc-700);
+      margin-top: 2px
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   TYPOGRAPHY TABLE
+   ═══════════════════════════════════════════════════════════════ */
+    .type-table {
+      border: 1px solid var(--border);
+      overflow: hidden
+    }
+
+    .type-head {
+      display: grid;
+      grid-template-columns: 180px 1fr 200px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, .015);
+      padding: 14px 24px;
+      font-family: monospace;
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--zinc-600);
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 180px 1fr 200px;
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+      align-items: center;
+      transition: background .2s;
+    }
+
+    .type-row:last-child {
+      border-bottom: none
+    }
+
+    .type-row:hover {
+      background: rgba(255, 255, 255, .018)
+    }
+
+    .type-token {
+      font-family: monospace;
+      font-size: 11px;
+      color: var(--zinc-400);
+      letter-spacing: .04em;
+      line-height: 1.5
+    }
+
+    .type-specs {
+      font-family: monospace;
+      font-size: 10px;
+      color: var(--zinc-600);
+      text-align: right;
+      line-height: 1.5
+    }
+
+    /* PROJECT CARD — framer-kR6ZL: 670×710px; padding:24px 24px 30px 40px
+   framer-12kq9uq: inset:-150px 0 (parallax overbleed — image maior que o card)
+   framer-nisfk7: overflow:hidden; gap:40px; height:35px (texto vertical slide)
+   framer-16ulcsi: height:140px; bottom:0 (gradiente de fundo no rodapé do card) */
+    .project-card {
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: .663;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    /* Parallax background — framer-12kq9uq: absolute; inset:-150px 0; overflow:visible */
+    .pc-bg-wrap {
+      position: absolute;
+      inset: -80px 0;
+      /* simula o overbleed de 150px com proporção da viewport */
+      z-index: 0;
+      overflow: hidden;
+      transition: transform .65s var(--ease-out-expo);
+    }
+
+    .project-card:hover .pc-bg-wrap {
+      transform: translateY(24px)
+    }
+
+    .pc-img {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center top;
+      height: calc(100% + 80px);
+      /* compensa o overbleed */
+      transition: transform .65s var(--ease-out-expo);
+    }
+
+    .project-card:hover .pc-img {
+      transform: scale(1.05)
+    }
+
+    /* Gradiente de fundo no rodapé do card — framer-16ulcsi: height:140px; bottom:0 */
+    .pc-btm-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 140px;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .88) 100%);
+    }
+
+    .pc-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+    }
+
+    .pc-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .pc-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end
+    }
+
+    /* Texto com slide vertical — framer-nisfk7: overflow:hidden; gap:40px; height:35px */
+    .pc-title-wrap {
+      overflow: hidden;
+      height: 1.1em;
+      position: relative;
+    }
+
+    .pc-title {
+      font-family: "Switzer Medium", sans-serif;
+      font-size: 28px;
+      color: var(--white);
+      letter-spacing: -.03em;
+      line-height: 1;
+      display: block;
+      position: relative;
+      transition: transform .45s var(--ease-out-expo);
+    }
+
+    .pc-title-alt {
+      font-family: "Switzer Medium", sans-serif;
+      font-size: 28px;
+      color: var(--white);
+      letter-spacing: -.03em;
+      line-height: 1;
+      opacity: .7;
+      display: block;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      transition: transform .45s var(--ease-out-expo);
+    }
+
+    .project-card:hover .pc-title {
+      transform: translateY(-100%)
+    }
+
+    .project-card:hover .pc-title-alt {
+      transform: translateY(-100%)
+    }
+
+    .pc-sub {
+      font-family: "Switzer Regular", sans-serif;
+      font-size: 14px;
+      color: rgba(255, 255, 255, .5);
+      margin-top: 4px
+    }
+
+    /* Círculo arrow — framer-rzt25n: 40×40px; bottom:24px; right:24px */
+    .pc-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0) rotate(-45deg);
+      transition: transform .45s var(--ease-out-expo);
+    }
+
+    .project-card:hover .pc-circle {
+      transform: scale(1) rotate(0deg)
+    }
+
+    .project-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      z-index: 3;
+      box-shadow: inset 0 0 0 0 rgba(255, 0, 34, 0);
+      transition: box-shadow .4s var(--ease-out-expo);
+    }
+
+    .project-card:hover::after {
+      box-shadow: inset 0 0 0 1px rgba(255, 0, 34, .3)
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   REVIEW CARD — rgba(21,21,21,.8) blur(14px)
+   ═══════════════════════════════════════════════════════════════ */
+    .review-card {
+      background: rgba(21, 21, 21, .8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 44px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .4s, box-shadow .4s;
+    }
+
+    .review-card:hover {
+      border-color: rgba(255, 255, 255, .14);
+      box-shadow: 0 0 60px rgba(0, 0, 0, .6)
+    }
+
+    .review-quote-icon {
+      position: absolute;
+      top: 32px;
+      right: 32px;
+      opacity: .04;
+      transition: opacity .4s;
+    }
+
+    .review-card:hover .review-quote-icon {
+      opacity: .07
+    }
+
+    .review-body {
+      font-family: "Switzer Medium", sans-serif;
+      font-size: clamp(18px, 1.8vw, 26px);
+      line-height: 1.45;
+      letter-spacing: -.03em;
+      color: rgba(255, 255, 255, .45);
+      margin-bottom: 36px;
+    }
+
+    .review-body strong {
+      color: var(--white)
+    }
+
+    .review-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--zinc-800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--zinc-500);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .review-name {
+      font-family: "Switzer Medium", sans-serif;
+      font-size: 18px;
+      color: var(--white);
+      letter-spacing: -.02em
+    }
+
+    .review-role {
+      font-family: "Switzer Regular", sans-serif;
+      font-size: 13px;
+      color: rgba(255, 255, 255, .45);
+      letter-spacing: -.01em;
+      margin-top: 2px
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   PRICING CARD — glass
+   ═══════════════════════════════════════════════════════════════ */
+    .pricing-card {
+      background: rgba(21, 21, 21, .8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .4s, transform .4s var(--ease-out-expo);
+    }
+
+    .pricing-card:hover {
+      border-color: rgba(255, 255, 255, .14);
+      transform: translateY(-4px)
+    }
+
+    .pricing-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding: 0 16px;
+      background: rgba(0, 0, 0, .5);
+      backdrop-filter: blur(6px);
+      border-radius: 16px;
+      font-family: "Switzer Medium", sans-serif;
+      font-size: 13px;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+
+    .pricing-price {
+      font-family: "Switzer Medium", sans-serif;
+      font-size: clamp(44px, 5vw, 64px);
+      letter-spacing: -.04em;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 32px;
+    }
+
+    .pricing-price span {
+      font-family: "Switzer Regular", sans-serif;
+      font-size: 18px;
+      color: rgba(255, 255, 255, .5);
+      letter-spacing: -.02em
+    }
+
+    .pricing-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-family: "Switzer Regular", sans-serif;
+      font-size: 16px;
+      color: rgba(255, 255, 255, .55);
+      letter-spacing: -.02em;
+      transition: color .2s;
+    }
+
+    .pricing-item:last-child {
+      border-bottom: none
+    }
+
+    .pricing-item:hover {
+      color: var(--white)
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   FORM INPUTS — border-bottom only, label float
+   ═══════════════════════════════════════════════════════════════ */
+    .field {
+      position: relative;
+      padding-top: 24px
+    }
+
+    .field-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      border-bottom: 1px solid rgba(255, 255, 255, .12);
+      padding: 12px 0;
+      font-size: 17px;
+      letter-spacing: -.02em;
+      font-family: "Switzer Regular", sans-serif;
+      color: var(--white);
+      transition: border-color .28s;
+    }
+
+    .field-input::placeholder {
+      color: transparent
+    }
+
+    .field-input:focus {
+      border-bottom-color: var(--red)
+    }
+
+    .field-label {
+      position: absolute;
+      left: 0;
+      top: 24px;
+      font-size: 15px;
+      color: var(--zinc-500);
+      font-family: "Switzer Regular", sans-serif;
+      letter-spacing: -.01em;
+      pointer-events: none;
+      transition: top .22s var(--ease-out-expo), font-size .22s, letter-spacing .22s, color .22s;
+    }
+
+    .field-input:focus~.field-label,
+    .field-input:not(:placeholder-shown)~.field-label {
+      top: 2px;
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .field-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 1px;
+      width: 0;
+      background: var(--red);
+      transition: width .35s var(--ease-out-expo);
+    }
+
+    .field-input:focus~.field-label~.field-line,
+    .field-input:focus+.field-label+.field-line {
+      width: 100%
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   BADGE / TAG — height:40px; radius:16px
+   ═══════════════════════════════════════════════════════════════ */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      height: 40px;
+      padding: 0 14px;
+      background: rgba(0, 0, 0, .15);
+      backdrop-filter: blur(5px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      font-family: "Switzer Medium", sans-serif;
+      font-size: 13px;
+      color: rgba(255, 255, 255, .7);
+      letter-spacing: -.01em;
+      white-space: nowrap;
+      transition: background .25s, border-color .25s, color .25s;
+    }
+
+    .badge:hover {
+      background: rgba(255, 255, 255, .08);
+      border-color: rgba(255, 255, 255, .15);
+      color: var(--white)
+    }
+
+    .badge-red {
+      background: rgba(255, 0, 34, .12);
+      border-color: rgba(255, 0, 34, .25);
+      color: rgba(255, 100, 120, .9)
+    }
+
+    .badge-orange {
+      background: rgba(255, 125, 78, .1);
+      border-color: rgba(255, 125, 78, .25);
+      color: var(--orange)
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   SHIMMER / SWEEP TEXT
+   ═══════════════════════════════════════════════════════════════ */
+    .shimmer {
+      position: relative;
+      display: inline-block;
+      color: rgba(255, 255, 255, .12);
+      font-family: "Switzer Medium", sans-serif;
+    }
+
+    .shimmer::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: transparent;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 0) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: shimmerSweep 2.6s linear infinite;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   LAYOUT TOKENS DISPLAY — dashed box
+   ═══════════════════════════════════════════════════════════════ */
+    .layout-box {
+      border: 1px dashed rgba(255, 255, 255, .12);
+      padding: 24px;
+      position: relative;
+      font-family: monospace;
+      font-size: 11px;
+      color: var(--zinc-600);
+      letter-spacing: .05em;
+    }
+
+    .layout-box-label {
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      background: var(--bg);
+      padding: 0 8px;
+      font-size: 9px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   EASING VISUALIZER — curva bezier desenhada com SVG
+   ═══════════════════════════════════════════════════════════════ */
+    .easing-path {
+      stroke: var(--red);
+      stroke-width: 2;
+      fill: none
+    }
+
+    .easing-grid {
+      stroke: rgba(255, 255, 255, .06);
+      stroke-width: 1;
+      fill: none
+    }
+
+    .easing-dot {
+      fill: rgba(255, 0, 34, .4)
+    }
+
+    .easing-handle {
+      stroke: rgba(255, 0, 34, .3);
+      stroke-width: 1;
+      fill: none;
+      stroke-dasharray: 4 4
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   MOTION GALLERY — stagger demo cards
+   ═══════════════════════════════════════════════════════════════ */
+    .motion-card {
+      border: 1px solid var(--border);
+      background: var(--s1);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .3s, box-shadow .3s;
+    }
+
+    .motion-card:hover {
+      border-color: rgba(255, 255, 255, .15);
+      box-shadow: 0 0 40px rgba(0, 0, 0, .6)
+    }
+
+    .motion-card-label {
+      font-family: monospace;
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--zinc-600);
+      margin-bottom: 12px;
+    }
+
+    /* SPOTLIGHT hover effect (mouse-tracking radial glow) */
+    .spotlight-card {
+      position: relative;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      cursor: default;
+      transition: border-color .3s;
+    }
+
+    .spotlight-card:hover {
+      border-color: rgba(255, 255, 255, .15)
+    }
+
+    .spotlight-card .spotlight {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 0, 34, .08) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      transition: opacity .3s;
+      opacity: 0;
+    }
+
+    .spotlight-card:hover .spotlight {
+      opacity: 1
+    }
+
+    .spotlight-card>*:not(.spotlight) {
+      position: relative;
+      z-index: 1
+    }
+
+    /* MAGNETIC button area */
+    .magnetic-wrap {
+      display: inline-block;
+      position: relative
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════════════════════════ */
+    .footer {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 64px 40px 80px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-top {
+      display: flex;
+      gap: 80px;
+      justify-content: space-between;
+      margin-bottom: 64px
+    }
+
+    .footer-col-main {
+      flex: 1;
+      max-width: 400px
+    }
+
+    .footer-col-nav {
+      display: flex;
+      gap: 80px
+    }
+
+    .footer-nav-title {
+      font-family: monospace;
+      font-size: 9px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--zinc-600);
+      margin-bottom: 20px
+    }
+
+    .footer-nav-link {
+      display: block;
+      font-family: "Switzer Regular", sans-serif;
+      font-size: 14px;
+      color: var(--zinc-500);
+      letter-spacing: -.01em;
+      margin-bottom: 8px;
+      transition: color .2s, transform .25s var(--ease-out-expo);
+    }
+
+    .footer-nav-link:hover {
+      color: var(--white);
+      transform: translateX(4px)
+    }
+
+    .footer-desc {
+      font-family: "Switzer Regular", sans-serif;
+      font-size: 14px;
+      color: rgba(255, 255, 255, .35);
+      line-height: 1.65;
+      letter-spacing: -.01em;
+      margin-top: 12px
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, .04);
+    }
+
+    .footer-copy {
+      font-family: monospace;
+      font-size: 10px;
+      color: rgba(255, 255, 255, .15);
+      letter-spacing: .06em
+    }
+
+    .footer-live {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: monospace;
+      font-size: 10px;
+      color: rgba(255, 255, 255, .15);
+      letter-spacing: .1em
+    }
+
+    .footer-live-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--red);
+      animation: pulseGlow 2s ease-in-out infinite
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════ */
+    @media(max-width:809.98px) {
+
+      .section,
+      .section-sm {
+        padding: 60px 20px
+      }
+
+      .ds-nav {
+        padding: 16px 20px
+      }
+
+      .ds-nav.scrolled {
+        padding: 12px 20px
+      }
+
+      .ds-nav-links {
+        display: none
+      }
+
+      .type-head,
+      .type-row {
+        grid-template-columns: 140px 1fr
+      }
+
+      .type-specs {
+        display: none
+      }
+
+      .dash-row {
+        flex-direction: column;
+        min-height: auto
+      }
+
+      .footer-top {
+        flex-direction: column;
+        gap: 40px
+      }
+
+      .footer-col-nav {
+        flex-direction: column;
+        gap: 32px
+      }
+    }
+  </style>
+
+  <!-- HERO REAL + NAV REAL — CSS -->
+  <style>
+    /* ═══════════════════════════════════════════════════════════════
+   NAV REAL — 3 zonas: logo | menu pill central | CTA
+   Fonte: framer-1idgykz NavbarDesktop + framer-c857R MenuCentral
+   ═══════════════════════════════════════════════════════════════ */
+    .nav-real {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      animation: navSlideIn .8s var(--ease-out-expo) .1s both;
+      pointer-events: none;
+    }
+
+    .nav-real>* {
+      pointer-events: all
+    }
+
+    /* Logo — left zone */
+    .nav-logo-real {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      z-index: 2;
+    }
+
+    .nav-logo-icon {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5px;
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-logo-icon div {
+      border-radius: 1px
+    }
+
+    .nav-logo-icon div:nth-child(1) {
+      background: rgba(255, 255, 255, .9)
+    }
+
+    .nav-logo-icon div:nth-child(2) {
+      background: rgba(255, 255, 255, .28)
+    }
+
+    .nav-logo-icon div:nth-child(3) {
+      background: rgba(255, 255, 255, .13)
+    }
+
+    .nav-logo-icon div:nth-child(4) {
+      background: rgba(255, 255, 255, .56)
+    }
+
+    .nav-logo-text {
+      font-family: "Switzer Medium", sans-serif;
+      font-size: 16px;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    /* Menu Pill — center zone
+   framer-c857R: position:fixed; top:19px; left:50%; transform:translateX(-50%)
+   backdrop-filter:blur(10px); background:rgba(21,21,21,.8); border-radius:20px */
+    .menu-pill {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: rgba(21, 21, 21, .85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      overflow: hidden;
+      transition: border-radius .45s var(--ease-out-expo);
+      animation: navSlideIn .8s var(--ease-out-expo) .25s both;
+    }
+
+    .menu-pill.open {
+      border-radius: 20px
+    }
+
+    .menu-pill-trigger {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 22px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* 4 dots icon — framer-Ha1Ld: 4 rect 4×4px */
+    .menu-icon {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+    }
+
+    .menu-icon div {
+      width: 4px;
+      height: 4px;
+      border-radius: 1px;
+      background: var(--white);
+      transition: transform .35s var(--ease-out-expo), opacity .35s;
+    }
+
+    /* X transform when open */
+    .menu-pill.open .menu-icon div:nth-child(1) {
+      transform: rotate(45deg) translate(3px, 3px)
+    }
+
+    .menu-pill.open .menu-icon div:nth-child(2) {
+      transform: rotate(-45deg) translate(-3px, 3px)
+    }
+
+    .menu-pill.open .menu-icon div:nth-child(3) {
+      transform: rotate(-45deg) translate(3px, -3px)
+    }
+
+    .menu-pill.open .menu-icon div:nth-child(4) {
+      transform: rotate(45deg) translate(-3px, -3px)
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+   CONTAINER DA HERO — ocupa 100vh e clippa os excessos
+   ══════════════════════════════════════════════════════════════ */
+    .hero-real {
+      position: relative;
+      height: 100vh;
+      min-height: 100vh;
+      overflow: hidden;
+      background: #050505;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Canvas — simula gradientshader-nine.vercel.app */
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+   BLANCO — texto gigante no fundo da hero
+
+   Replica o par de elementos do Framer:
+   ┌ framer-16c4q0v: gradient #ff030000→#ff0022ad→#ff7d4e, mask=SVG letras
+   └ framer-17hixuc: radial pink, mix-blend-mode:color-dodge, mask=SVG letras
+
+   Como não temos o SVG das letras BLANCO, usamos:
+   • o próprio texto com background-clip:text (camada 1 = gradiente vermelho)
+   • ::after pseudo-elemento com background-clip:text + color-dodge (camada 2 = brilho rosa)
+
+   Tamanho calibrado pelo aspect-ratio do container original:
+   framer-1b45q6k: aspect-ratio 4.22642 @ 100vw → height 284px @ 1200px viewport
+   O texto MIDU preenche essa altura → cap-height ≈ 280px → font-size ≈ 400px @ 1200px = 33vw
+   BLANCO tem mais caracteres mas mesmo tamanho VISUAL → usamos o mesmo 33vw
+   overflow:hidden em .hero-real clippa as bordas como no original
+   ══════════════════════════════════════════════════════════════ */
+    .hero-midu-bg {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      font-family: "Switzer Bold", sans-serif;
+      font-size: clamp(180px, 38vw, 680px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 0.85;
+      white-space: nowrap;
+      user-select: none;
+      pointer-events: none;
+      overflow: visible;
+      /* Leve blur global nas bordas (fuzzy) — o blur intenso da base vem do ::after */
+      filter: blur(1.2px);
+      isolation: isolate;
+
+      /* Gradiente: transparente forte no topo → vermelho vivo na base.
+     O topo é 100% transparente até 35% da altura para sumir na escuridão,
+     sendo revelado apenas quando a luz do ::before (screen) passar. */
+      background: linear-gradient(180deg,
+          rgba(255, 0, 0, 0.00) 0%,
+          rgba(255, 0, 0, 0.00) 35%,
+          rgba(210, 0, 15, 0.52) 65%,
+          rgba(255, 8, 30, 0.90) 80%,
+          rgba(255, 50, 40, 0.92) 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+
+      animation: blancoAppear 1.4s var(--ease-out-expo) 0.5s both;
+    }
+
+    /* @property: registra a propriedade animavel --blanco-x para interpolação suave
+   Isso permite animar o CENTRO da elipse radial diretamente, sem bordas retangulares */
+    @property --blanco-x {
+      syntax: '<percentage>';
+      initial-value: 10%;
+      inherits: false;
+    }
+
+    /* ILUMINAÇÃO VERMELHA — elipse radial cujo centro varre as letras
+   Usando @property para mover o AT do radial-gradient de 10% a 90%.
+   A elipse sempre cobre toda a largura das letras — ZERO bordas retangulares.
+   mix-blend-mode:color-dodge ilumina as letras ao passar. */
+    .hero-midu-bg::before {
+      content: "BLANCO";
+      position: absolute;
+      top: 0;
+      left: 0;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      letter-spacing: inherit;
+      line-height: inherit;
+      white-space: inherit;
+
+      --blanco-x: 10%;
+
+      /* Elipse larga (90% do elemento) com centro em --blanco-x.
+     Posicionada mais acima (55%) para iluminar a parte transparente do topo.
+     Usando tons avermelhados que sobem a opacidade para revelar a letra. */
+      background: radial-gradient(ellipse 90% 180% at var(--blanco-x) 55%,
+          rgba(255, 120, 100, 0.90) 0%,
+          rgba(255, 38, 20, 0.65) 28%,
+          rgba(200, 0, 10, 0.25) 55%,
+          transparent 72%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      /* Screen adiciona luz diretamente, permitindo revelar áreas transparentes */
+      mix-blend-mode: screen;
+      animation: blancoWaveSweep 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes blancoWaveSweep {
+      from {
+        --blanco-x: 10%
+      }
+
+      to {
+        --blanco-x: 90%
+      }
+    }
+
+    /* GAUSSIAN BLUR PROGRESSIVO NA BASE DO BLANCO
+   ::after = cópia das letras com blur forte, mascarada para mostrar SOM ENTE a parte de baixo
+   Cria o efeito de "letras emergindo do fundo" suavemente, sem linha dura.
+   mask: linear-gradient(to top, ...) = totalmente visível na base, sumindo em direção ao topo.
+   Mantendo foco na parte superior (que fica com o sharp do elemento pai) */
+    .hero-midu-bg::after {
+      content: "BLANCO";
+      position: absolute;
+      top: 0;
+      left: 0;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      letter-spacing: inherit;
+      line-height: inherit;
+      white-space: inherit;
+      /* Mesmo gradiente do pai, mas com base ligeiramente mais brilhante (glow suave) */
+      background: linear-gradient(180deg,
+          rgba(255, 0, 0, 0.00) 0%,
+          rgba(210, 0, 15, 0.45) 40%,
+          rgba(255, 8, 30, 0.85) 65%,
+          rgba(255, 120, 100, 1.00) 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      /* Gaussian blur forte: cria o efeito de base suave/fuzzy */
+      filter: blur(14px);
+      /* Mascara: 100% visível na base, fade suave até 0% aos 55% de altura
+     Resultado: blur visivel embaixo, some progressivamente subindo */
+      mask-image: linear-gradient(to top, black 0%, black 20%, transparent 55%);
+      -webkit-mask-image: linear-gradient(to top, black 0%, black 20%, transparent 55%);
+    }
+
+    @keyframes blancoAppear {
+      from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(55px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    /* WAVE GLOW — brilho atmosferico sem SVG MIDU */
+    .hero-wave-blend {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      z-index: 3;
+      pointer-events: none;
+      background: radial-gradient(ellipse 75% 80% at 50% 100%,
+          rgba(255, 190, 120, .60) 0%,
+          rgba(255, 60, 20, .40) 28%,
+          rgba(255, 0, 22, .18) 55%,
+          transparent 73%);
+      mix-blend-mode: color-dodge;
+      opacity: .60;
+      animation: waveBreath 8s ease-in-out infinite;
+    }
+
+    /* NOISE — grain sobre a hero
+   mix-blend-mode:overlay → invisivel sobre o preto (topo), TEXTURIZADO sobre o vermelho (letras)
+   opacity alta porque overlay precisa de fonte com opacidade significativa */
+    .hero-noise-real {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      mix-blend-mode: overlay;
+      opacity: 1;
+      /* Aumentando o contraste do SVG nativo para forçar os grãos a ficarem mais visíveis */
+      filter: contrast(200%) brightness(115%);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      animation: bgNoise 8s steps(1) infinite;
+    }
+
+    /* Text wrap — overflow:hidden para animação vertical do label */
+    .menu-pill-text-wrap {
+      overflow: hidden;
+      height: 1.3em;
+      position: relative;
+      width: auto;
+      min-width: 52px;
+    }
+
+    .menu-pill-label,
+    .menu-pill-label-alt {
+      display: block;
+      position: absolute;
+      left: 0;
+      font-family: "Switzer Regular", sans-serif;
+      font-size: 18px;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--white);
+      white-space: nowrap;
+      transition: transform .35s var(--ease-out-expo);
+    }
+
+    .menu-pill-label {
+      top: 50%;
+      transform: translateY(-50%)
+    }
+
+    .menu-pill-label-alt {
+      top: 141%;
+      transform: translateY(-50%)
+    }
+
+    /* framer-v-o216q9: on open, slide up */
+    .menu-pill.open .menu-pill-label {
+      transform: translateY(calc(-50% - 1.6em))
+    }
+
+    .menu-pill.open .menu-pill-label-alt {
+      transform: translateY(calc(-50% - 141%))
+    }
+
+    .menu-pill-sep {
+      width: 1px;
+      height: 14px;
+      background: rgba(255, 255, 255, .14);
+      flex-shrink: 0;
+    }
+
+    .menu-pill-slots {
+      font-family: "Switzer Regular", sans-serif;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      color: rgba(255, 255, 255, .6);
+      white-space: nowrap;
+      padding-right: 2px;
+    }
+
+    /* Expanded panel */
+    .menu-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .55s var(--ease-out-expo);
+      border-top: 1px solid rgba(255, 255, 255, 0);
+      transition: max-height .55s var(--ease-out-expo), border-color .3s;
+    }
+
+    .menu-pill.open .menu-panel {
+      max-height: 600px;
+      border-top-color: rgba(255, 255, 255, .05);
+    }
+
+    .menu-panel-inner {
+      padding: 0 0 20px
+    }
+
+    /* Menu item — framer-SswD9 MenuItem */
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, .05);
+      position: relative;
+      overflow: hidden;
+      transition: padding-left .32s var(--ease-out-expo);
+      cursor: pointer;
+    }
+
+    .menu-item:hover {
+      padding-left: 36px
+    }
+
+    .menu-item-text {
+      font-family: "Switzer Regular", sans-serif;
+      font-size: 24px;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--white);
+    }
+
+    /* Thumbnail 95×75 — framer-1f0h1dj: radius:16px; opacity:0 → 1 on hover */
+    .menu-item-thumb {
+      width: 92px;
+      height: 72px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      opacity: 0;
+      transform: scale(.92) translateX(8px);
+      transition: opacity .28s var(--ease-out-expo), transform .28s var(--ease-out-expo);
+    }
+
+    .menu-item:hover .menu-item-thumb {
+      opacity: 1;
+      transform: scale(1) translateX(0)
+    }
+
+    .menu-item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    /* Social section */
+    .menu-socials {
+      padding: 20px 24px 0
+    }
+
+    .menu-socials-label {
+      font-family: "Switzer Regular", sans-serif;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .35);
+      margin-bottom: 14px;
+    }
+
+    .menu-social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .menu-social-link {
+      font-family: "Switzer Medium", sans-serif;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      text-decoration: none;
+      transition: opacity .2s;
+    }
+
+    .menu-social-link:hover {
+      opacity: .5
+    }
+
+    /* CTA — right zone: framer-tJ0Fg BtnPrimary */
+    .nav-cta-real {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 42px;
+      padding: 0 18px;
+      background: var(--white);
+      color: #050505;
+      font-family: "Switzer Medium", sans-serif;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      z-index: 2;
+      transition: transform .2s var(--ease-out-expo), box-shadow .3s;
+      animation: navSlideIn .8s var(--ease-out-expo) .35s both;
+    }
+
+    .nav-cta-real:hover {
+      transform: scale(.96);
+      box-shadow: 0 0 30px rgba(255, 255, 255, .12)
+    }
+
+    .nav-cta-real:active {
+      transform: scale(.93)
+    }
+
+
+
+    /* ══ LAYOUT HERO — row único com 3 zonas: info-esq | tagline-centro | scroll-dir
+   Correspondente ao layout do original MIDU: space-between no row principal */
+    .hero-content-real {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      height: 100%;
+      padding: 148px 40px 36px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Row único cobrindo toda a largura */
+    .hero-intro-row {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 100%;
+      gap: 20px;
+      flex: 0 0 auto;
+    }
+
+    /* ESQUERDA: studio + clock (inline com separador ·) */
+    .hero-meta-left {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+      padding-top: 5px;
+    }
+
+    .hero-info-sep {
+      color: rgba(255, 255, 255, 0.30);
+      font-family: "Switzer Regular", sans-serif;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* CENTRO-DIREITA: tagline — ocupa o máximo possível até o scroll prompt */
+    .hero-intro {
+      flex: 1 0 0;
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      align-items: flex-start;
+      gap: 48px;
+    }
+
+    /* Tagline: right-aligned group, 3 linhas */
+    .hero-tagline {
+      font-family: "Switzer Medium", sans-serif;
+      font-size: clamp(20px, 3.0vw, 54px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.10;
+      color: var(--white);
+      margin: 0;
+      max-width: min(460px, 44vw);
+    }
+
+    /* Scroll prompt — alinhado ao topo do grupo direito */
+    .hero-scroll-prompt {
+      position: static;
+      flex: 0 0 auto;
+      padding-top: 5px;
+      white-space: nowrap;
+    }
+
+    /* Word-by-word reveal — framer: opacity:0.001; filter:blur(4px); translateY(10px) individual */
+    .hero-word {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(5px);
+      transform: translateY(10px);
+      transition:
+        opacity .6s var(--ease-out-expo),
+        filter .6s var(--ease-out-expo),
+        transform .6s var(--ease-out-expo);
+    }
+
+    .hero-word.revealed {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0)
+    }
+
+    /* ══ HeroMetaBar — framer-i3furt
+   CSS exato: flex-flow:row; place-content:flex-end center; align-items:flex-end; gap:40px; width:100% */
+    .hero-meta-bar {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 40px;
+      width: 100%;
+      flex: 0 0 auto;
+      animation: fadeSlideIn .8s var(--ease-out-expo) .4s both;
+    }
+
+    /* ESQUERDA: Global product design studio + clock (coluna vertical) */
+    .hero-meta-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      flex: 0 0 auto;
+      max-width: 220px;
+      padding-top: 4px;
+    }
+
+    /* StudioTagline + LocalTime — framer-styles-preset-gqvv80: Switzer Regular 14px; opacity:.4 */
+    .hero-studio-tag {
+      font-family: "Switzer Regular", sans-serif;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: rgba(255, 255, 255, .4);
+      white-space: nowrap;
+    }
+
+    #hero-clock {
+      font-family: "Switzer Regular", sans-serif;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      color: rgba(255, 255, 255, .4);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* ScrollPrompt — framer-1hfj77b + text-shimmer-2u4cy9uph */
+    .hero-scroll-prompt {
+      font-family: "Switzer Regular", sans-serif;
+      font-size: 14px;
+      letter-spacing: 0;
+      color: rgba(255, 255, 255, .4);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .hero-scroll-prompt-inner {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-scroll-prompt-inner::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      color: transparent;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, .85) 50%, transparent 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: shimmerSweep 3.2s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Fixed bottom bar — framer-115eelz: removido o fade preto conforme solicitado */
+    .site-bottom-bar {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+     CURSOR PERSONALIZADO
+     ═══════════════════════════════════════════════════════════════ -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+     PROGRESSIVE BLUR — 8 layers
+     ═══════════════════════════════════════════════════════════════ -->
+  <div class="gradient-blur" aria-hidden="true">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <!-- ═══ NAVBAR REAL — 3 zonas: logo | menu pill central | CTA ═══ -->
+  <!-- framer-1idgykz NavbarDesktop: opacity:0.001; translateY(40px) → animado -->
+  <header>
+    <nav class="nav-real" id="nav-real" aria-label="Navegação principal">
+      <!-- LEFT: Logo — framer-124kqwy-container -->
+      <a href="#hero-real" class="nav-logo-real" aria-label="Blanco Performance">
+        <div class="nav-logo-icon" aria-hidden="true">
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+        <span class="nav-logo-text">blanco</span>
+      </a>
+
+      <!-- CENTER: Menu Pill — framer-c857R: position:fixed; top:19px; left:50%; transform:translateX(-50%) -->
+      <div class="menu-pill" id="menu-pill" role="navigation" aria-label="Menu principal">
+        <div class="menu-pill-trigger" id="menu-pill-trigger" tabindex="0" role="button" aria-expanded="false"
+          aria-controls="menu-panel-content">
+          <!-- framer-Ha1Ld: 4 rect 4×4px brancos -->
+          <div class="menu-icon" aria-hidden="true">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+          <!-- framer-1lxw3rv TextWrapper: overflow:hidden; "Menu" top:50% / "Midu" top:141% -->
+          <div class="menu-pill-text-wrap" aria-hidden="true">
+            <span class="menu-pill-label">Menu</span>
+            <span class="menu-pill-label-alt">Blanco</span>
+          </div>
+          <div class="menu-pill-sep" aria-hidden="true"></div>
+          <!-- framer-1cv20o4: "2/5 slots for May" — rgba(255,255,255,.6) -->
+          <span class="menu-pill-slots">2/5 slots for May</span>
+        </div>
+
+        <!-- Expanded panel — framer-19eb8s5 MenuList -->
+        <div class="menu-panel" id="menu-panel-content">
+          <div class="menu-panel-inner">
+            <!-- framer-SswD9 MenuItem: link com thumbnail à direita (framer-1f0h1dj: 95×75px) -->
+            <a href="#hero-real" class="menu-item" id="menu-item-home">
+              <span class="menu-item-text">Home</span>
+              <div class="menu-item-thumb" aria-hidden="true">
+                <img src="https://framerusercontent.com/images/BJvhHmvSfsjdQXOK21APpgWw9pc.webp?scale-down-to=512"
+                  alt="Home" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+              </div>
+            </a>
+            <a href="#tokens" class="menu-item" id="menu-item-pricing">
+              <span class="menu-item-text">Pricing</span>
+              <div class="menu-item-thumb" aria-hidden="true">
+                <img src="https://framerusercontent.com/images/f5loE9FUsuncKQ1GwO5t4zZy3ho.png?scale-down-to=512"
+                  alt="Pricing" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+              </div>
+            </a>
+            <a href="#effects" class="menu-item" id="menu-item-howwework">
+              <span class="menu-item-text">How we work</span>
+              <div class="menu-item-thumb" aria-hidden="true">
+                <div style="width:100%;height:100%;background:linear-gradient(135deg,#111,#2a0808)"></div>
+              </div>
+            </a>
+            <!-- framer-ListSocials -->
+            <div class="menu-socials">
+              <p class="menu-socials-label">Social media</p>
+              <div class="menu-social-links">
+                <a href="#" class="menu-social-link">Behance</a>
+                <a href="#" class="menu-social-link">LinkedIn</a>
+                <a href="#" class="menu-social-link">The X</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: CTA — framer-tJ0Fg BtnPrimary: background:white; border-radius:20px; height:48px -->
+      <a href="#components" class="nav-cta-real" id="nav-cta">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+          <path
+            d="M11.762 5.697L10.043 5.205C8.469 4.762 7.238 3.531 6.795 1.958L6.302.238C6.252.115 6.132.035 5.999.035c-.133 0-.253.08-.303.203L5.205 1.958C4.762 3.531 3.531 4.762 1.958 5.205L.238 5.697C.102 5.735.009 5.859.009 6c0 .141.093.265.229.303L1.957 6.794C3.531 7.238 4.761 8.468 5.204 10.042L5.696 11.762C5.735 11.897 5.858 11.99 5.999 11.99c.141 0 .265-.093.303-.228L6.794 10.043C7.237 8.469 8.467 7.238 10.041 6.795L11.761 6.303C11.896 6.265 11.99 6.141 11.99 6c0-.141-.094-.265-.228-.303z" />
+        </svg>
+        Get in touch
+      </a>
+    </nav>
+  </header>
+
+  <!-- ═══ HERO REAL — framer-1n9kblm HeroSection ═══ -->
+  <!-- padding:160px 40px 20px; flex:column; justify:space-between; height:100vh; overflow:clip -->
+  <section id="hero-real" class="hero-real" aria-labelledby="hero-title-real">
+
+    <!-- framer-6wm5ee HeroBackgroundGradient
+       Site real usa: <iframe src="https://gradientshader-nine.vercel.app/">
+       Aqui simulado via Canvas API com animated radial gradients -->
+    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+    <!-- framer-17hixuc MiduLogoBlend — mix-blend-mode:darken + SVG mask onda sinuosa -->
+    <div class="hero-wave-blend" aria-hidden="true"></div>
+
+    <!-- framer-1v6xw78 MiduLogoMain — "MIDU" gigante no fundo, bottom:0 -->
+    <div class="hero-midu-bg" aria-hidden="true">BLANCO</div>
+
+    <!-- Noise grain -->
+    <div class="hero-noise-real" aria-hidden="true"></div>
+
+    <!-- Main content: hero-content-real -->
+    <div class="hero-content-real">
+
+      <!-- Row único: [info esq] [tagline centro] [scroll dir] -->
+      <div class="hero-intro-row">
+
+        <!-- ESQUERDA: studio · clock -->
+        <div class="hero-meta-left">
+          <span class="hero-studio-tag">Global product design studio</span>
+          <span class="hero-info-sep" aria-hidden="true">·</span>
+          <span id="hero-clock" class="hero-studio-tag" aria-live="polite" aria-atomic="true"></span>
+        </div>
+
+        <!-- CENTRO-DIREITA: tagline + scroll (flex-row com gap) -->
+        <div class="hero-intro">
+          <h1 class="hero-tagline" id="hero-title-real">
+            <span class="hero-word">Design</span>
+            <span class="hero-word">for</span>
+            <span class="hero-word">those</span>
+            <span class="hero-word">who</span>
+            <span class="hero-word">want</span>
+            <span class="hero-word">to</span>
+            <span class="hero-word">become</span>
+            <span class="hero-word">a</span>
+            <span class="hero-word">better</span>
+            <span class="hero-word">version</span>
+            <span class="hero-word">of</span>
+            <span class="hero-word">themselves.</span>
+          </h1>
+
+          <span class="hero-scroll-prompt">
+            <span class="hero-scroll-prompt-inner" data-text="Scroll to explore">Scroll to explore</span>
+            <span aria-hidden="true"> ↓</span>
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Fixed bottom bar — framer-115eelz: position:fixed; bottom:0; height:100px; z-index:5 -->
+  <div class="site-bottom-bar" aria-hidden="true"></div>
+
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+     DASHBOARD HERO ROW
+     ═══════════════════════════════════════════════════════════════ -->
+  <div class="section" style="padding-top:0; padding-bottom:60px">
+    <div class="dash-row">
+
+      <!-- Status Box -->
+      <article class="dash-box dash-box--status anim-up" style="animation-delay:.1s" aria-label="System Status">
+        <div class="c-tl" aria-hidden="true"></div>
+        <div class="c-tr" aria-hidden="true"></div>
+        <div class="c-bl" aria-hidden="true"></div>
+        <div class="c-br" aria-hidden="true"></div>
+
+        <div class="status-header">
+          <span class="status-tag">[ System Status ]</span>
+          <div class="status-dots" aria-hidden="true">
+            <div class="status-dot live"></div>
+            <div class="status-dot off"></div>
+            <div class="status-dot off"></div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:28px">
+          <p
+            style="font-family:monospace;font-size:10px;color:var(--zinc-600);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px">
+            Componentes Mapeados</p>
+          <div style="display:flex;align-items:baseline;gap:10px">
+            <span class="counter" data-target="46"
+              style="font-family:'Switzer Medium',sans-serif;font-size:60px;letter-spacing:-.04em;color:var(--white);line-height:1">0</span>
+            <span style="font-family:monospace;font-size:10px;color:var(--red);letter-spacing:.1em">LIVE</span>
+          </div>
+          <p
+            style="font-family:'Switzer Regular',sans-serif;font-size:13px;color:var(--zinc-500);margin-top:8px;line-height:1.6">
+            Classes de produção extraídas diretamente do HTML exportado via Framer.</p>
+        </div>
+
+        <div
+          style="border-top:1px solid var(--border);padding-top:20px;display:flex;flex-direction:column;gap:12px;margin-bottom:28px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span
+              style="font-family:monospace;font-size:10px;color:var(--zinc-600);letter-spacing:.1em;text-transform:uppercase">Fontes
+              Ativas</span>
+            <span class="counter" data-target="9"
+              style="font-family:monospace;font-size:11px;color:var(--white)">0</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span
+              style="font-family:monospace;font-size:10px;color:var(--zinc-600);letter-spacing:.1em;text-transform:uppercase">Tokens
+              CSS</span>
+            <span class="counter" data-target="38"
+              style="font-family:monospace;font-size:11px;color:var(--white)">0</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span
+              style="font-family:monospace;font-size:10px;color:var(--zinc-600);letter-spacing:.1em;text-transform:uppercase">Keyframes</span>
+            <span class="counter" data-target="13"
+              style="font-family:monospace;font-size:11px;color:var(--white)">0</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span
+              style="font-family:monospace;font-size:10px;color:var(--zinc-600);letter-spacing:.1em;text-transform:uppercase">Efeitos
+              Avançados</span>
+            <span class="counter" data-target="8"
+              style="font-family:monospace;font-size:11px;color:var(--white)">0</span>
+          </div>
+        </div>
+
+        <button class="btn-outline-red" style="width:100%"
+          onclick="document.getElementById('motion').scrollIntoView({behavior:'smooth'})">
+          <span>Ver Motion</span>
+          <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"
+            aria-hidden="true">
+            <path d="M9 5l7 7-7 7" stroke-linecap="square" stroke-linejoin="miter" />
+          </svg>
+        </button>
+      </article>
+
+      <!-- Feature / Visual Center -->
+      <article class="dash-box dash-box--feature anim-up" style="animation-delay:.25s;min-height:480px"
+        aria-label="Sistema de Design">
+        <!-- Fundo abstrato -->
+        <div aria-hidden="true" style="position:absolute;inset:0;z-index:0;
+           background:radial-gradient(ellipse at 70% 30%,rgba(255,0,34,.18) 0%,transparent 55%),
+                      radial-gradient(ellipse at 20% 80%,rgba(255,125,78,.1) 0%,transparent 50%),
+                      linear-gradient(135deg,#0d0d0d 0%,#1a0505 100%)">
+        </div>
+        <div aria-hidden="true" style="position:absolute;inset:0;z-index:0;
+           background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+                            linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+           background-size:44px 44px;
+           mask:linear-gradient(180deg,transparent 0%,black 20%,black 80%,transparent 100%);
+           -webkit-mask:linear-gradient(180deg,transparent 0%,black 20%,black 80%,transparent 100%)">
+        </div>
+
+        <div
+          style="position:relative;z-index:10;padding:32px;display:flex;justify-content:space-between;align-items:flex-start">
+          <div
+            style="background:rgba(0,0,0,.7);backdrop-filter:blur(10px);border:1px solid var(--border);padding:16px 20px">
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+              <span style="width:5px;height:5px;background:var(--red);border-radius:50%"></span>
+              <span
+                style="font-family:monospace;font-size:9px;color:var(--zinc-500);letter-spacing:.16em;text-transform:uppercase">Design
+                System</span>
+            </div>
+            <h3
+              style="font-family:'Switzer Semibold',sans-serif;font-size:18px;color:var(--white);letter-spacing:-.02em;text-transform:uppercase">
+              Pattern Library</h3>
+          </div>
+          <button onclick="window.open('index.html','_blank')" style="width:44px;height:44px;background:var(--red);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+                 transition:background .2s,transform .2s var(--ease-out-expo)"
+            onmouseenter="this.style.background='#fff';this.firstElementChild.style.stroke='#000'"
+            onmouseleave="this.style.background='var(--red)';this.firstElementChild.style.stroke='#fff'"
+            aria-label="Abrir site original">
+            <svg style="stroke:#fff;transition:stroke .2s" width="18" height="18" fill="none" stroke-width="2"
+              viewBox="0 0 24 24">
+              <path d="M7 17L17 7M17 7H7M17 7V17" stroke-linecap="square" stroke-linejoin="miter" />
+            </svg>
+          </button>
+        </div>
+
+        <div style="position:relative;z-index:10;padding:0 32px;display:flex;flex-direction:column;gap:16px">
+          <!-- Tab switcher -->
+          <div style="display:flex;border:1px solid var(--border);width:fit-content;background:rgba(0,0,0,.5)">
+            <button onclick="setTab(this,'type')" class="ftab active"
+              style="padding:10px 20px;border:none;cursor:pointer;border-right:1px solid var(--border)">Tipo</button>
+            <button onclick="setTab(this,'color')" class="ftab"
+              style="padding:10px 20px;border:none;cursor:pointer;border-right:1px solid var(--border)">Cor</button>
+            <button onclick="setTab(this,'motion')" class="ftab"
+              style="padding:10px 20px;border:none;cursor:pointer;border-right:1px solid var(--border)">Motion</button>
+            <button onclick="setTab(this,'layout')" class="ftab"
+              style="padding:10px 20px;border:none;cursor:pointer">Layout</button>
+          </div>
+
+          <!-- Callout -->
+          <div
+            style="background:rgba(0,0,0,.85);backdrop-filter:blur(6px);border-left:3px solid var(--red);padding:16px 20px;max-width:500px">
+            <p id="ftab-text"
+              style="font-family:'Switzer Regular',sans-serif;font-size:13px;color:var(--zinc-400);line-height:1.65;letter-spacing:-.01em">
+              Sistema construído sobre Switzer (9 variações) + PP Neue Montreal + Instrument Serif, com escala
+              tipográfica extraída diretamente do Framer SSR.
+            </p>
+          </div>
+        </div>
+
+        <!-- Décor corner -->
+        <div aria-hidden="true"
+          style="position:absolute;bottom:32px;right:32px;width:60px;height:60px;border-right:1px solid rgba(255,0,34,.2);border-bottom:1px solid rgba(255,0,34,.2)">
+        </div>
+      </article>
+
+      <!-- Capabilities Index -->
+      <article class="dash-box dash-box--caps anim-up" style="animation-delay:.4s" aria-label="Índice de Capabilities">
+        <div
+          style="padding:16px 20px;border-bottom:1px dashed var(--border);display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.01)">
+          <span
+            style="font-family:monospace;font-size:10px;color:var(--white);letter-spacing:.18em;text-transform:uppercase;font-weight:700">Capabilities
+            Index</span>
+          <div style="display:flex;gap:3px" aria-hidden="true">
+            <div style="width:2px;height:12px;background:var(--red)"></div>
+            <div style="width:2px;height:12px;background:var(--zinc-800)"></div>
+            <div style="width:2px;height:12px;background:var(--zinc-800)"></div>
+          </div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column" role="list">
+          <a class="cap-row" href="#tokens" role="listitem" aria-label="Design Tokens">
+            <div class="cap-bar" aria-hidden="true"></div>
+            <div><span class="cap-num">01</span><span class="cap-title">Design Tokens</span></div>
+            <svg class="cap-icon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="1.5" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="square" stroke-linejoin="miter" />
+            </svg>
+          </a>
+          <a class="cap-row" href="#typography" role="listitem" aria-label="Tipografia">
+            <div class="cap-bar" aria-hidden="true"></div>
+            <div><span class="cap-num">02</span><span class="cap-title">Tipografia</span></div>
+            <svg class="cap-icon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="1.5" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="square" stroke-linejoin="miter" />
+            </svg>
+          </a>
+          <a class="cap-row" href="#components" role="listitem" aria-label="Componentes">
+            <div class="cap-bar" aria-hidden="true"></div>
+            <div><span class="cap-num">03</span><span class="cap-title">Componentes</span></div>
+            <svg class="cap-icon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="1.5" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="square" stroke-linejoin="miter" />
+            </svg>
+          </a>
+          <a class="cap-row" href="#layout" role="listitem" aria-label="Layout e Espaçamento">
+            <div class="cap-bar" aria-hidden="true"></div>
+            <div><span class="cap-num">04</span><span class="cap-title">Layout &amp; Espaçamento</span></div>
+            <svg class="cap-icon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="1.5" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="square" stroke-linejoin="miter" />
+            </svg>
+          </a>
+          <a class="cap-row" href="#motion" role="listitem" aria-label="Motion e Interação">
+            <div class="cap-bar" aria-hidden="true"></div>
+            <div><span class="cap-num">05</span><span class="cap-title">Motion &amp; Interação</span></div>
+            <svg class="cap-icon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="1.5" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="square" stroke-linejoin="miter" />
+            </svg>
+          </a>
+          <a class="cap-row" href="#effects" role="listitem" aria-label="Efeitos Especiais" style="border-bottom:none">
+            <div class="cap-bar" aria-hidden="true"></div>
+            <div><span class="cap-num">06</span><span class="cap-title">Efeitos Especiais</span></div>
+            <svg class="cap-icon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="1.5" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="square" stroke-linejoin="miter" />
+            </svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <hr class="divider" role="separator" />
+
+  <!-- ═══════════════════════════════════════════════════════════════
+     SECTION 01 — DESIGN TOKENS
+     ═══════════════════════════════════════════════════════════════ -->
+  <section id="tokens" class="section" aria-labelledby="tokens-title">
+    <div class="section-label anim-up">01 · Design Tokens</div>
+    <h2 class="section-title anim-up" id="tokens-title" style="animation-delay:.1s">Cores &amp; Superfícies</h2>
+
+    <div class="swatch-grid" style="margin-bottom:64px" role="list">
+      <div class="swatch anim-up" style="animation-delay:.05s" role="listitem">
+        <div class="swatch-chip" style="background:#050505"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Base Background</div>
+          <div class="swatch-token">--bg</div>
+          <div class="swatch-hex">#050505</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" style="animation-delay:.1s" role="listitem">
+        <div class="swatch-chip" style="background:#0d0d0d"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Surface 1</div>
+          <div class="swatch-token">--s1</div>
+          <div class="swatch-hex">#0d0d0d</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" style="animation-delay:.15s" role="listitem">
+        <div class="swatch-chip" style="background:#151515"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Surface 2</div>
+          <div class="swatch-token">--s2</div>
+          <div class="swatch-hex">#151515</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" style="animation-delay:.2s" role="listitem">
+        <div class="swatch-chip" style="background:rgba(21,21,21,.8);backdrop-filter:blur(14px)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Surface 2a Glass</div>
+          <div class="swatch-token">--s2a</div>
+          <div class="swatch-hex">rgba(21,21,21,.8) + blur(14px)</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" style="animation-delay:.25s" role="listitem">
+        <div class="swatch-chip" style="background:#ff0022;box-shadow:0 0 40px rgba(255,0,34,.5)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Accent Red</div>
+          <div class="swatch-token">--red</div>
+          <div class="swatch-hex">#ff0022</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" style="animation-delay:.3s" role="listitem">
+        <div class="swatch-chip" style="background:#ff7d4e;box-shadow:0 0 40px rgba(255,125,78,.4)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Accent Orange</div>
+          <div class="swatch-token">--orange</div>
+          <div class="swatch-hex">#ff7d4e</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" style="animation-delay:.35s" role="listitem">
+        <div class="swatch-chip" style="background:linear-gradient(180deg,#ff030000 0%,#ff0022ad 60%,#ff7d4e 85%)">
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Hero Gradient</div>
+          <div class="swatch-token">--gradient-hero</div>
+          <div class="swatch-hex">linear 0%→60%→85%</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" style="animation-delay:.4s" role="listitem">
+        <div class="swatch-chip"
+          style="background:radial-gradient(50% 50% at 50% 100%,rgba(255,0,34,.3) 0%,transparent 100%)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Radial Glow Red</div>
+          <div class="swatch-token">--glow-red</div>
+          <div class="swatch-hex">radial-gradient 30%→transparent</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" style="animation-delay:.45s" role="listitem">
+        <div class="swatch-chip" style="background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.15)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Border / Divider</div>
+          <div class="swatch-token">--border</div>
+          <div class="swatch-hex">rgba(255,255,255,.08 / .15 dash)</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" style="animation-delay:.5s" role="listitem">
+        <div class="swatch-chip"
+          style="background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0),rgba(255,255,255,.1));opacity:.8">
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Border Gradient</div>
+          <div class="swatch-token">--bgrad</div>
+          <div class="swatch-hex">mask-composite:exclude</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" style="animation-delay:.55s" role="listitem">
+        <div class="swatch-chip" style="background:#ffffff"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Pure White</div>
+          <div class="swatch-token">--white</div>
+          <div class="swatch-hex">#ffffff · btn-primary bg</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" style="animation-delay:.6s" role="listitem">
+        <div class="swatch-chip" style="background:#e6e6e6"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Surface Light</div>
+          <div class="swatch-token">--s-light</div>
+          <div class="swatch-hex">#e6e6e6 · seções claras</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Border Radius -->
+    <h3 class="anim-up"
+      style="font-family:'Switzer Medium',sans-serif;font-size:22px;letter-spacing:-.03em;color:var(--white);margin-bottom:24px">
+      Border Radius</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:64px"
+      role="list">
+      <div class="swatch anim-up" style="animation-delay:.05s" role="listitem">
+        <div class="swatch-chip" style="display:flex;align-items:center;justify-content:center;padding:16px">
+          <div
+            style="width:64px;height:64px;background:rgba(255,0,34,.15);border:1px solid rgba(255,0,34,.3);border-radius:0">
+          </div>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Sharp</div>
+          <div class="swatch-hex">0px · Btns Aura/Spin</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" style="animation-delay:.1s" role="listitem">
+        <div class="swatch-chip" style="display:flex;align-items:center;justify-content:center;padding:16px">
+          <div
+            style="width:64px;height:64px;background:rgba(255,0,34,.15);border:1px solid rgba(255,0,34,.3);border-radius:14px">
+          </div>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Avatar</div>
+          <div class="swatch-hex">14px · Avatar review</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" style="animation-delay:.15s" role="listitem">
+        <div class="swatch-chip" style="display:flex;align-items:center;justify-content:center;padding:16px">
+          <div
+            style="width:64px;height:64px;background:rgba(255,0,34,.15);border:1px solid rgba(255,0,34,.3);border-radius:16px">
+          </div>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Badge</div>
+          <div class="swatch-hex">16px · Badges/Tags</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" style="animation-delay:.2s" role="listitem">
+        <div class="swatch-chip" style="display:flex;align-items:center;justify-content:center;padding:16px">
+          <div
+            style="width:64px;height:64px;background:rgba(255,0,34,.15);border:1px solid rgba(255,0,34,.3);border-radius:20px">
+          </div>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Button</div>
+          <div class="swatch-hex">20px · btn-primary</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" style="animation-delay:.25s" role="listitem">
+        <div class="swatch-chip" style="display:flex;align-items:center;justify-content:center;padding:16px">
+          <div
+            style="width:64px;height:64px;background:rgba(255,0,34,.15);border:1px solid rgba(255,0,34,.3);border-radius:24px">
+          </div>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Card</div>
+          <div class="swatch-hex">24px · Cards/Modals</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" style="animation-delay:.3s" role="listitem">
+        <div class="swatch-chip" style="display:flex;align-items:center;justify-content:center;padding:16px">
+          <div
+            style="width:64px;height:64px;background:rgba(255,0,34,.15);border:1px solid rgba(255,0,34,.3);border-radius:9999px">
+          </div>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Pill / Full</div>
+          <div class="swatch-hex">9999px · Hero badge</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <hr class="divider" role="separator" />
+
+  <!-- ═══════════════════════════════════════════════════════════════
+     SECTION 02 — TYPOGRAPHY
+     ═══════════════════════════════════════════════════════════════ -->
+  <section id="typography" class="section" aria-labelledby="typography-title">
+    <div class="section-label anim-up">02 · Tipografia</div>
+    <h2 class="section-title anim-up" id="typography-title" style="animation-delay:.1s">Famílias e Escala</h2>
+
+    <!-- Font families overview -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:48px"
+      role="list">
+      <div class="anim-up" role="listitem"
+        style="border:1px solid var(--border);background:var(--s1);padding:28px;transition:border-color .3s"
+        onmouseenter="this.style.borderColor='rgba(255,255,255,.15)'"
+        onmouseleave="this.style.borderColor='var(--border)'">
+        <p
+          style="font-family:monospace;font-size:9px;color:var(--zinc-600);letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px">
+          Display / Headings</p>
+        <p
+          style="font-family:'Switzer Medium',sans-serif;font-size:32px;color:var(--white);letter-spacing:-.04em;line-height:1">
+          Switzer Medium</p>
+        <p style="font-family:monospace;font-size:10px;color:var(--zinc-700);margin-top:12px">framerusercontent.com ·
+          500w · SSR</p>
+      </div>
+      <div class="anim-up" style="animation-delay:.1s" role="listitem"
+        style="border:1px solid var(--border);background:var(--s1);padding:28px;transition:border-color .3s"
+        onmouseenter="this.style.borderColor='rgba(255,255,255,.15)'"
+        onmouseleave="this.style.borderColor='var(--border)'">
+        <p
+          style="font-family:monospace;font-size:9px;color:var(--zinc-600);letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px">
+          Body / UI / Labels</p>
+        <p
+          style="font-family:'Switzer Regular',sans-serif;font-size:32px;color:var(--white);letter-spacing:-.03em;line-height:1">
+          Switzer Regular</p>
+        <p style="font-family:monospace;font-size:10px;color:var(--zinc-700);margin-top:12px">framerusercontent.com ·
+          400w</p>
+      </div>
+      <div class="anim-up" style="animation-delay:.2s" role="listitem"
+        style="border:1px solid var(--border);background:var(--s1);padding:28px;transition:border-color .3s"
+        onmouseenter="this.style.borderColor='rgba(255,255,255,.15)'"
+        onmouseleave="this.style.borderColor='var(--border)'">
+        <p
+          style="font-family:monospace;font-size:9px;color:var(--zinc-600);letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px">
+          Accent / Alt Heading</p>
+        <p
+          style="font-family:'PP Neue Montreal Medium',sans-serif;font-size:32px;color:var(--white);letter-spacing:-.03em;line-height:1">
+          PP Neue Montreal</p>
+        <p style="font-family:monospace;font-size:10px;color:var(--zinc-700);margin-top:12px">framerusercontent.com ·
+          500/700w</p>
+      </div>
+      <div class="anim-up" style="animation-delay:.3s" role="listitem"
+        style="border:1px solid var(--border);background:var(--s1);padding:28px;transition:border-color .3s"
+        onmouseenter="this.style.borderColor='rgba(255,255,255,.15)'"
+        onmouseleave="this.style.borderColor='var(--border)'">
+        <p
+          style="font-family:monospace;font-size:9px;color:var(--zinc-600);letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px">
+          Serif / Accent Italic</p>
+        <p
+          style="font-family:'Instrument Serif',serif;font-style:italic;font-size:32px;color:var(--white);letter-spacing:-.02em;line-height:1">
+          Instrument Serif</p>
+        <p style="font-family:monospace;font-size:10px;color:var(--zinc-700);margin-top:12px">Google Fonts · 400 italic
+        </p>
+      </div>
+    </div>
+
+    <!-- Tabela de escala -->
+    <div class="type-table anim-up" role="table" aria-label="Escala tipográfica">
+      <div class="type-head" role="row">
+        <div role="columnheader">Token / Família</div>
+        <div role="columnheader">Preview ao Vivo</div>
+        <div style="text-align:right" role="columnheader">Size · Line · Spacing</div>
+      </div>
+
+      <div class="type-row" role="row">
+        <div class="type-token" role="cell">Display XL<br><span style="color:var(--zinc-700);font-size:9px">Switzer
+            Medium</span></div>
+        <div role="cell">
+          <h1
+            style="font-family:'Switzer Medium',sans-serif;font-size:clamp(48px,7vw,98px);line-height:1;letter-spacing:-.04em;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.45) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">
+            Design para Startups
+          </h1>
+        </div>
+        <div class="type-specs" role="cell">98px · 1.0 · −4%</div>
+      </div>
+
+      <div class="type-row" role="row">
+        <div class="type-token" role="cell">Display MD<br><span style="color:var(--zinc-700);font-size:9px">Switzer
+            Medium</span></div>
+        <div role="cell">
+          <h2
+            style="font-family:'Switzer Medium',sans-serif;font-size:clamp(36px,5vw,65px);line-height:1;letter-spacing:-.04em;color:var(--white)">
+            Experiências</h2>
+        </div>
+        <div class="type-specs" role="cell">65px · 1.0 · −4%</div>
+      </div>
+
+      <div class="type-row" role="row">
+        <div class="type-token" role="cell">Price / Large<br><span style="color:var(--zinc-700);font-size:9px">Switzer
+            Medium</span></div>
+        <div role="cell">
+          <span
+            style="font-family:'Switzer Medium',sans-serif;font-size:clamp(36px,5vw,60px);line-height:1.1;letter-spacing:-.04em;color:var(--white)">$5.000<span
+              style="font-family:'Switzer Regular',sans-serif;font-size:18px;color:rgba(255,255,255,.5)">/mês</span></span>
+        </div>
+        <div class="type-specs" role="cell">60px · 1.1 · −4%</div>
+      </div>
+
+      <div class="type-row" role="row">
+        <div class="type-token" role="cell">Heading XL<br><span style="color:var(--zinc-700);font-size:9px">Switzer
+            Medium</span></div>
+        <div role="cell">
+          <h3
+            style="font-family:'Switzer Medium',sans-serif;font-size:32px;line-height:1.1;letter-spacing:-.03em;color:var(--white)">
+            Nossos Serviços</h3>
+        </div>
+        <div class="type-specs" role="cell">32px · 1.1 · −3%</div>
+      </div>
+
+      <div class="type-row" role="row">
+        <div class="type-token" role="cell">Heading Uppercase<br><span
+            style="color:var(--zinc-700);font-size:9px">Switzer Semibold</span></div>
+        <div role="cell">
+          <h4
+            style="font-family:'Switzer Semibold',sans-serif;font-size:clamp(20px,2.5vw,30px);line-height:1.1;letter-spacing:-.04em;color:var(--white);text-transform:uppercase">
+            UX/UI Design</h4>
+        </div>
+        <div class="type-specs" role="cell">30px · 1.1 · −4% · UPPER</div>
+      </div>
+
+      <div class="type-row" role="row">
+        <div class="type-token" role="cell">Body XL<br><span style="color:var(--zinc-700);font-size:9px">Switzer
+            Medium</span></div>
+        <div role="cell">
+          <p
+            style="font-family:'Switzer Medium',sans-serif;font-size:24px;line-height:1.3;letter-spacing:-.04em;color:var(--zinc-400);max-width:640px">
+            Nós desenhamos e construímos sites que ajudam startups a se destacar.</p>
+        </div>
+        <div class="type-specs" role="cell">24px · 1.3 · −4%</div>
+      </div>
+
+      <div class="type-row" role="row">
+        <div class="type-token" role="cell">Body LG<br><span style="color:var(--zinc-700);font-size:9px">Switzer
+            Regular</span></div>
+        <div role="cell">
+          <p
+            style="font-family:'Switzer Regular',sans-serif;font-size:18px;line-height:1.25;letter-spacing:-.03em;color:var(--zinc-400);max-width:560px">
+            Um parágrafo de texto para descrições de projetos e explicações de serviços.</p>
+        </div>
+        <div class="type-specs" role="cell">18px · 1.25 · −3%</div>
+      </div>
+
+      <div class="type-row" role="row">
+        <div class="type-token" role="cell">Body MD<br><span style="color:var(--zinc-700);font-size:9px">Switzer
+            Regular</span></div>
+        <div role="cell">
+          <p
+            style="font-family:'Switzer Regular',sans-serif;font-size:15px;line-height:1.6;letter-spacing:-.01em;color:var(--zinc-400)">
+            Texto de corpo para conteúdo de cards e listas de features do produto.</p>
+        </div>
+        <div class="type-specs" role="cell">15px · 1.6 · −1%</div>
+      </div>
+
+      <div class="type-row" role="row">
+        <div class="type-token" role="cell">Instrument Italic<br><span style="color:var(--zinc-700);font-size:9px">Serif
+            · 400 italic</span></div>
+        <div role="cell">
+          <span
+            style="font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(22px,3vw,36px);color:rgba(255,255,255,.65)">Craft
+            over commodity</span>
+        </div>
+        <div class="type-specs" role="cell">36px · normal · italic</div>
+      </div>
+
+      <div class="type-row" role="row">
+        <div class="type-token" role="cell">Label / CTA<br><span style="color:var(--zinc-700);font-size:9px">Switzer
+            Medium · red</span></div>
+        <div role="cell" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <span class="badge">Web Design</span>
+          <span class="badge badge-red">Novo</span>
+          <span
+            style="font-family:'Switzer Medium',sans-serif;font-size:14px;color:var(--red);letter-spacing:-.02em">Saiba
+            mais →</span>
+        </div>
+        <div class="type-specs" role="cell">14px · 1.1 · −2%</div>
+      </div>
+
+      <div class="type-row" role="row" style="border-bottom:none">
+        <div class="type-token" role="cell">Mono / System<br><span
+            style="color:var(--zinc-700);font-size:9px">ui-monospace</span></div>
+        <div role="cell">
+          <span style="font-family:monospace;font-size:12px;color:var(--zinc-500);letter-spacing:.1em">[ System Status ]
+            · 01 02 03 · LIVE</span>
+        </div>
+        <div class="type-specs" role="cell">10–12px · normal · +.1em</div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider" role="separator" />
+
+  <!-- ═══════════════════════════════════════════════════════════════
+     SECTION 03 — COMPONENTES
+     ═══════════════════════════════════════════════════════════════ -->
+  <section id="components" class="section" aria-labelledby="components-title">
+    <div class="section-label anim-up">03 · Componentes</div>
+    <h2 class="section-title anim-up" id="components-title" style="animation-delay:.1s">Biblioteca de UI</h2>
+
+    <!-- BOTÕES -->
+    <h3 class="anim-up"
+      style="font-family:'Switzer Medium',sans-serif;font-size:18px;letter-spacing:-.03em;color:var(--white);margin-bottom:20px">
+      Botões &amp; CTAs</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:48px">
+
+      <div class="motion-card anim-up" style="animation-delay:.05s;display:flex;flex-direction:column;gap:12px">
+        <div class="motion-card-label">Primary White</div>
+        <button class="btn-primary" id="btn-demo-primary" data-magnetic>Começar
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700)">white · h:48 · r:20px · scale hover</p>
+      </div>
+
+      <div class="motion-card anim-up" style="animation-delay:.1s;display:flex;flex-direction:column;gap:12px">
+        <div class="motion-card-label">Blur White</div>
+        <button class="btn-blur-w" id="btn-demo-blur-w">Explorar
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700)">rgba(.1) + blur(10px) · r:20px</p>
+      </div>
+
+      <div class="motion-card anim-up"
+        style="animation-delay:.15s;display:flex;flex-direction:column;gap:12px;background:#f0f0f0">
+        <div class="motion-card-label" style="color:#888">Blur Black</div>
+        <button class="btn-blur-b" id="btn-demo-blur-b">Ver Projetos
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+        <p style="font-family:monospace;font-size:9px;color:#aaa">rgba(0,0,0,.07) · fundo claro</p>
+      </div>
+
+      <div class="motion-card anim-up" style="animation-delay:.2s;display:flex;flex-direction:column;gap:12px">
+        <div class="motion-card-label">Outline Red</div>
+        <button class="btn-outline-red" id="btn-demo-outline"><span>Contato</span>
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700)">slide fill on hover · r:0</p>
+      </div>
+
+      <div class="motion-card anim-up" style="animation-delay:.25s;display:flex;flex-direction:column;gap:12px">
+        <div class="motion-card-label">Aura Glow</div>
+        <button class="btn-aura" id="btn-demo-aura" data-magnetic>
+          <div class="gd" aria-hidden="true"></div>
+          <div class="gh" aria-hidden="true"></div>
+          <div class="sd" aria-hidden="true"></div>
+          <div class="sh" aria-hidden="true"></div>
+          <div class="cw" aria-hidden="true">
+            <div class="ci"></div>
+          </div>
+          <div class="fi" aria-hidden="true"></div>
+          <span class="lb">Aura
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </span>
+        </button>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700)">radial glow + conic 4s spin</p>
+      </div>
+
+      <div class="motion-card anim-up" style="animation-delay:.3s;display:flex;flex-direction:column;gap:12px">
+        <div class="motion-card-label">Spin Red</div>
+        <button class="btn-spin" id="btn-demo-spin">
+          <span class="sc" aria-hidden="true"></span><span class="bs" aria-hidden="true"></span>
+          <span class="bi" aria-hidden="true"></span><span class="rh" aria-hidden="true"></span>
+          <span class="lb">Spin
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </span>
+        </button>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700)">conic red + radial glow hover</p>
+      </div>
+
+    </div>
+
+    <!-- ESTADOS DE BOTÃO -->
+    <h3 class="anim-up"
+      style="font-family:'Switzer Medium',sans-serif;font-size:18px;letter-spacing:-.03em;color:var(--white);margin-bottom:20px">
+      Estados de Interação</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:56px">
+      <div class="motion-card anim-up" style="animation-delay:.05s">
+        <div class="motion-card-label">Default</div>
+        <button
+          style="width:100%;border:1px solid var(--red);color:var(--red);background:transparent;font-family:'Switzer Semibold',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:14px;cursor:pointer">Button</button>
+      </div>
+      <div class="motion-card anim-up" style="animation-delay:.1s">
+        <div class="motion-card-label">Hover (Fill)</div>
+        <button
+          style="width:100%;border:1px solid var(--red);color:#fff;background:var(--red);font-family:'Switzer Semibold',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:14px;cursor:pointer">Button</button>
+      </div>
+      <div class="motion-card anim-up" style="animation-delay:.15s">
+        <div class="motion-card-label">Active (Scale)</div>
+        <button
+          style="width:100%;border:1px solid var(--red);color:var(--red);background:transparent;font-family:'Switzer Semibold',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:14px;cursor:pointer;transform:scale(.94)">Button</button>
+      </div>
+      <div class="motion-card anim-up" style="animation-delay:.2s">
+        <div class="motion-card-label">Disabled</div>
+        <button disabled
+          style="width:100%;border:1px solid rgba(255,0,34,.25);color:rgba(255,0,34,.3);background:transparent;font-family:'Switzer Semibold',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:14px;cursor:not-allowed;opacity:.5">Button</button>
+      </div>
+      <div class="motion-card anim-up" style="animation-delay:.25s">
+        <div class="motion-card-label">Input Focus</div>
+        <div class="field" style="padding-top:16px">
+          <input class="field-input" id="demo-input-focus" placeholder="Nome" value="Midu Studio" />
+          <label class="field-label" for="demo-input-focus">Nome</label>
+          <span class="field-line" style="width:100%"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT CARD + REVIEW CARD -->
+    <h3 class="anim-up"
+      style="font-family:'Switzer Medium',sans-serif;font-size:18px;letter-spacing:-.03em;color:var(--white);margin-bottom:20px">
+      Cards Complexos</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px;margin-bottom:56px">
+
+      <!-- Project Card — framer-kR6ZL: 670×710px; inset:-150px parallax; nisfk7 vertical slide -->
+      <div class="anim-up" style="animation-delay:.05s">
+        <p
+          style="font-family:monospace;font-size:9px;color:var(--zinc-600);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px">
+          Project Card · framer-kR6ZL · parallax bg · vertical title slide</p>
+        <div class="project-card">
+          <!-- framer-12kq9uq: position:absolute; inset:-150px 0 — overbleed para parallax -->
+          <div class="pc-bg-wrap">
+            <div class="pc-img" style="background:linear-gradient(135deg,#0d0405 0%,#280808 50%,#3d0d0d 100%)">
+              <div
+                style="position:absolute;inset:0;background:radial-gradient(ellipse at 65% 35%,rgba(255,0,34,.3) 0%,transparent 60%)">
+              </div>
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.08">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M3 9h18M9 21V9" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <!-- framer-16ulcsi: height:140px; bottom:0 — gradiente escuro no rodapé -->
+          <div class="pc-btm-fade" aria-hidden="true"></div>
+          <div class="pc-overlay">
+            <div class="pc-tags">
+              <span class="badge">Web Design</span>
+              <span class="badge">Dev</span>
+            </div>
+            <div class="pc-footer">
+              <div>
+                <!-- framer-nisfk7: overflow:hidden; gap:40px; height:35px — slide vertical no hover -->
+                <div class="pc-title-wrap">
+                  <span class="pc-title">Fintech App</span>
+                  <span class="pc-title-alt" aria-hidden="true">Ver Projeto</span>
+                </div>
+                <div class="pc-sub">Finance · 2026</div>
+              </div>
+              <div class="pc-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#000" stroke-width="2"
+                  stroke-linecap="round">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Card -->
+      <div class="anim-up" style="animation-delay:.15s">
+        <p
+          style="font-family:monospace;font-size:9px;color:var(--zinc-600);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px">
+          Review Card · glass rgba(21,21,21,.8) · r:24px</p>
+        <div class="review-card">
+          <svg class="review-quote-icon" aria-hidden="true" width="80" height="70" viewBox="0 0 106 91" fill="white">
+            <path
+              d="M7 42.5C3.134 42.5 0 39.454 0 35.588V7C0 3.134 3.134 0 7 0H38.68C42.546 0 45.68 3.134 45.68 7V27.664C45.68 53.326 40.472 69.018 30.361 87.135C29.146 89.313 26.831 90.636 24.337 90.636H16.899C11.868 90.636 8.499 85.492 10.344 80.812C14.504 70.259 17.328 60.708 18.162 49.584C18.452 45.729 15.286 42.588 11.42 42.588H7ZM66.626 42.588C62.76 42.588 59.626 39.454 59.626 35.588V7C59.626 3.134 62.76 0 66.626 0H98.306C102.172 0 105.306 3.134 105.306 7V27.664C105.306 53.288 99.464 68.971 89.608 87.054C88.398 89.275 86.058 90.636 83.529 90.636H76.525C71.494 90.636 68.123 85.491 69.937 80.799C74.016 70.251 76.661 60.703 77.438 49.585C77.708 45.728 74.543 42.588 70.677 42.588H66.626Z" />
+          </svg>
+          <div style="display:flex;gap:6px;margin-bottom:28px" aria-hidden="true">
+            <div style="width:7px;height:7px;border-radius:50%;background:var(--white)"></div>
+            <div style="width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25)"></div>
+            <div style="width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25)"></div>
+          </div>
+          <p class="review-body">"Trabalhar com a Midu foi incrível. Eles entregaram um site que <strong>aumentou nossas
+              conversões em 40%</strong> no primeiro mês."</p>
+          <div style="display:flex;align-items:center;gap:14px">
+            <div class="review-avatar" aria-hidden="true">
+              <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+              </svg>
+            </div>
+            <div>
+              <div class="review-name">Sarah Jenkins</div>
+              <div class="review-role">CEO at TechFlow</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PRICING + FORM -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px;margin-bottom:56px">
+
+      <!-- Pricing -->
+      <div class="anim-up" style="animation-delay:.05s">
+        <p
+          style="font-family:monospace;font-size:9px;color:var(--zinc-600);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px">
+          Pricing Card · glass · badge pill</p>
+        <div class="pricing-card">
+          <div class="pricing-badge">Standard Plan</div>
+          <div class="pricing-price">$3.000<span>/mês</span></div>
+          <div>
+            <div class="pricing-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Um pedido por vez
+            </div>
+            <div class="pricing-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Revisões ilimitadas
+            </div>
+            <div class="pricing-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Desenvolvimento Webflow
+            </div>
+            <div class="pricing-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Suporte por Slack
+            </div>
+          </div>
+          <button class="btn-primary" style="width:100%;justify-content:center;margin-top:28px">Começar agora</button>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="anim-up" style="animation-delay:.15s">
+        <p
+          style="font-family:monospace;font-size:9px;color:var(--zinc-600);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px">
+          Form Inputs · border-bottom · label float</p>
+        <div style="background:var(--s1);border:1px solid var(--border);padding:36px">
+          <form onsubmit="return false" style="display:flex;flex-direction:column;gap:32px">
+            <div class="field">
+              <input class="field-input" id="fi1" type="text" placeholder="Nome" />
+              <label class="field-label" for="fi1">Nome</label>
+              <span class="field-line" aria-hidden="true"></span>
+            </div>
+            <div class="field">
+              <input class="field-input" id="fi2" type="email" placeholder="Email" />
+              <label class="field-label" for="fi2">Email</label>
+              <span class="field-line" aria-hidden="true"></span>
+            </div>
+            <div class="field">
+              <input class="field-input" id="fi3" type="text" placeholder="Empresa" />
+              <label class="field-label" for="fi3">Empresa</label>
+              <span class="field-line" aria-hidden="true"></span>
+            </div>
+            <button type="submit" class="btn-primary" style="justify-content:center">
+              Enviar mensagem
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BADGES + NAV LINKS -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px">
+      <div class="motion-card anim-up" style="animation-delay:.05s">
+        <div class="motion-card-label">Badges / Tags · r:16px · h:40px</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+          <span class="badge">Web Design</span>
+          <span class="badge">Branding</span>
+          <span class="badge">Development</span>
+          <span class="badge badge-red">Novo</span>
+          <span class="badge badge-orange">Featured</span>
+        </div>
+      </div>
+      <div class="motion-card anim-up" style="animation-delay:.1s">
+        <div class="motion-card-label">Nav Links · hover underline slide-in red</div>
+        <nav style="display:flex;gap:24px;flex-wrap:wrap;margin-top:12px" aria-label="Demo nav links">
+          <a href="#" class="ds-nav-link" style="color:var(--zinc-400);font-size:15px">Serviços</a>
+          <a href="#" class="ds-nav-link" style="color:var(--zinc-400);font-size:15px">Projetos</a>
+          <a href="#" class="ds-nav-link" style="color:var(--zinc-400);font-size:15px">Sobre</a>
+          <a href="#" class="ds-nav-link" style="color:var(--zinc-400);font-size:15px">Contato</a>
+        </nav>
+      </div>
+    </div>
+
+  </section>
+
+  <hr class="divider" role="separator" />
+
+  <!-- ═══════════════════════════════════════════════════════════════
+     SECTION 04 — LAYOUT
+     ═══════════════════════════════════════════════════════════════ -->
+  <section id="layout" class="section" aria-labelledby="layout-title">
+    <div class="section-label anim-up">04 · Layout &amp; Espaçamento</div>
+    <h2 class="section-title anim-up" id="layout-title" style="animation-delay:.1s">Grid, Breakpoints &amp; Spacing</h2>
+
+    <!-- Breakpoints Framer — extraído diretamente dos media queries dos HTMLs -->
+    <h3 class="anim-up"
+      style="font-family:'Switzer Medium',sans-serif;font-size:18px;letter-spacing:-.03em;color:var(--white);margin-bottom:20px">
+      Breakpoints Framer</h3>
+    <div class="anim-up" style="border:1px solid var(--border);margin-bottom:48px" role="table"
+      aria-label="Breakpoints do Framer">
+      <div
+        style="display:grid;grid-template-columns:140px 200px 1fr;padding:14px 24px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.015);font-family:monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--zinc-600)"
+        role="row">
+        <div role="columnheader">Nome</div>
+        <div role="columnheader">Range</div>
+        <div role="columnheader">Classes Framer Geradas</div>
+      </div>
+      <div
+        style="display:grid;grid-template-columns:140px 200px 1fr;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.04);transition:background .2s"
+        onmouseenter="this.style.background='rgba(255,255,255,.015)'" onmouseleave="this.style.background=''"
+        role="row">
+        <span style="font-family:monospace;font-size:12px;color:var(--red)" role="cell">Mobile</span>
+        <span style="font-family:monospace;font-size:11px;color:var(--white)" role="cell">≤ 809.98px</span>
+        <span style="font-family:monospace;font-size:11px;color:var(--zinc-600)" role="cell">.hidden-1fu0p9y /
+          .hidden-1a0wjft</span>
+      </div>
+      <div
+        style="display:grid;grid-template-columns:140px 200px 1fr;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.04);transition:background .2s"
+        onmouseenter="this.style.background='rgba(255,255,255,.015)'" onmouseleave="this.style.background=''"
+        role="row">
+        <span style="font-family:monospace;font-size:12px;color:var(--orange)" role="cell">Tablet</span>
+        <span style="font-family:monospace;font-size:11px;color:var(--white)" role="cell">810px – 1279.98px</span>
+        <span style="font-family:monospace;font-size:11px;color:var(--zinc-600)" role="cell">.hidden-1xubokp /
+          .hidden-87q718</span>
+      </div>
+      <div
+        style="display:grid;grid-template-columns:140px 200px 1fr;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.04);transition:background .2s"
+        onmouseenter="this.style.background='rgba(255,255,255,.015)'" onmouseleave="this.style.background=''"
+        role="row">
+        <span style="font-family:monospace;font-size:12px;color:var(--white)" role="cell">Desktop</span>
+        <span style="font-family:monospace;font-size:11px;color:var(--white)" role="cell">1280px – 1919.98px</span>
+        <span style="font-family:monospace;font-size:11px;color:var(--zinc-600)" role="cell">.hidden-72rtr7 /
+          .hidden-kh4v5l</span>
+      </div>
+      <div style="display:grid;grid-template-columns:140px 200px 1fr;padding:14px 24px;transition:background .2s"
+        onmouseenter="this.style.background='rgba(255,255,255,.015)'" onmouseleave="this.style.background=''"
+        role="row">
+        <span style="font-family:monospace;font-size:12px;color:var(--zinc-500)" role="cell">Wide</span>
+        <span style="font-family:monospace;font-size:11px;color:var(--white)" role="cell">≥ 1920px</span>
+        <span style="font-family:monospace;font-size:11px;color:var(--zinc-600)" role="cell">.hidden-1szt1q1 /
+          .hidden-wldfh2</span>
+      </div>
+    </div>
+
+    <!-- Layout Patterns -->
+    <h3 class="anim-up"
+      style="font-family:'Switzer Medium',sans-serif;font-size:18px;letter-spacing:-.03em;color:var(--white);margin-bottom:20px">
+      Padrões de Layout</h3>
+    <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:48px">
+
+      <div class="layout-box anim-up" style="animation-delay:.05s">
+        <span class="layout-box-label">Navbar — framer-1idgykz: position:fixed; top:0; padding:25px 40px;
+          z-index:8</span>
+        <div style="display:flex;gap:8px">
+          <div style="flex:0 0 auto;border:1px dashed rgba(255,255,255,.12);padding:8px 12px;font-size:9px">Logo + Grid
+          </div>
+          <div style="flex:1;border:1px dashed rgba(255,255,255,.12);padding:8px;font-size:9px;text-align:center">
+            flex-grow nav links gap:60px</div>
+          <div style="flex:0 0 auto;border:1px dashed rgba(255,255,255,.12);padding:8px 12px;font-size:9px">CTA Buttons
+          </div>
+        </div>
+      </div>
+
+      <div class="layout-box anim-up" style="animation-delay:.1s">
+        <span class="layout-box-label">Hero Row — flex-1 : flex-[1.6] : flex-1 (gap:16px)</span>
+        <div style="display:flex;gap:8px">
+          <div style="flex:1;border:1px dashed rgba(255,255,255,.12);padding:16px;text-align:center;font-size:9px">
+            flex-1<br>Status Box</div>
+          <div style="flex:1.6;border:1px dashed rgba(255,255,255,.12);padding:16px;text-align:center;font-size:9px">
+            flex-1.6<br>Feature / Central</div>
+          <div style="flex:1;border:1px dashed rgba(255,255,255,.12);padding:16px;text-align:center;font-size:9px">
+            flex-1<br>Capabilities</div>
+        </div>
+      </div>
+
+      <div class="layout-box anim-up" style="animation-delay:.15s">
+        <span class="layout-box-label">Main Content — framer-1u0yyri: flex-row; framer-lacihg: flex:1 0 0;
+          framer-pjal3f: width:34%</span>
+        <div style="display:flex;gap:8px">
+          <div style="flex:1;border:1px dashed rgba(255,255,255,.12);padding:16px;font-size:9px">framer-lacihg · flex:1
+            0 0 · gap:80px · Projects + Reviews</div>
+          <div style="flex:0 0 34%;border:1px dashed rgba(255,255,255,.12);padding:16px;font-size:9px">framer-pjal3f ·
+            width:34% · 2 cols gap:80px · Footer links</div>
+        </div>
+      </div>
+
+      <div class="layout-box anim-up" style="animation-delay:.2s">
+        <span class="layout-box-label">Contact / Form — lg:grid-cols-12 · col-span-5 : col-span-7</span>
+        <div style="display:grid;grid-template-columns:5fr 7fr;gap:8px">
+          <div style="border:1px dashed rgba(255,255,255,.12);padding:16px;font-size:9px;text-align:center">col-span-5 ·
+            Texto + CTA</div>
+          <div style="border:1px dashed rgba(255,255,255,.12);padding:16px;font-size:9px;text-align:center">col-span-7 ·
+            Formulário</div>
+        </div>
+      </div>
+
+      <div class="layout-box anim-up" style="animation-delay:.25s">
+        <span class="layout-box-label">Footer — framer-1xnxnjn: flex-col → lacihg : pjal3f (gap:80px)</span>
+        <div style="display:flex;gap:8px">
+          <div style="flex:1;border:1px dashed rgba(255,255,255,.12);padding:16px;font-size:9px">flex-1 · Logo + desc +
+            social links · max-w:390px</div>
+          <div style="width:150px;border:1px dashed rgba(255,255,255,.12);padding:16px;font-size:9px;text-align:center">
+            max-w:150px<br>Nav col 1</div>
+          <div style="width:150px;border:1px dashed rgba(255,255,255,.12);padding:16px;font-size:9px;text-align:center">
+            max-w:150px<br>Nav col 2</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Spacing Tokens -->
+    <h3 class="anim-up"
+      style="font-family:'Switzer Medium',sans-serif;font-size:18px;letter-spacing:-.03em;color:var(--white);margin-bottom:20px">
+      Tokens de Espaçamento</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px" role="list">
+      <div class="swatch anim-up" role="listitem" style="animation-delay:.05s">
+        <div style="height:60px;padding:8px;display:flex;align-items:center;justify-content:center">
+          <div style="height:40px;width:40px;background:rgba(255,0,34,.15);border:1px solid rgba(255,0,34,.3)"></div>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Nav Padding X</div>
+          <div class="swatch-hex">40px desktop / 20px mobile</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" role="listitem" style="animation-delay:.1s">
+        <div style="height:60px;padding:8px;display:flex;align-items:center;justify-content:center">
+          <div style="height:80px;width:8px;background:rgba(255,0,34,.15);border:1px solid rgba(255,0,34,.3)"></div>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Section Gap</div>
+          <div class="swatch-hex">80px entre seções lacihg</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" role="listitem" style="animation-delay:.15s">
+        <div class="swatch-info">
+          <div class="swatch-name">Card Gap</div>
+          <div class="swatch-hex">40px framer-h4rlg3 / framer-1b45q6k</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" role="listitem" style="animation-delay:.2s">
+        <div class="swatch-info">
+          <div class="swatch-name">Nav Links Gap</div>
+          <div class="swatch-hex">60px entre links · framer-ghccbf</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" role="listitem" style="animation-delay:.25s">
+        <div class="swatch-info">
+          <div class="swatch-name">Footer Links</div>
+          <div class="swatch-hex">4px entre items · 24px entre cols</div>
+        </div>
+      </div>
+      <div class="swatch anim-up" role="listitem" style="animation-delay:.3s">
+        <div class="swatch-info">
+          <div class="swatch-name">Stack Gap</div>
+          <div class="swatch-hex">26px framer-h4rlg3 items</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <hr class="divider" role="separator" />
+
+  <!-- ═══════════════════════════════════════════════════════════════
+     SECTION 05 — MOTION
+     ═══════════════════════════════════════════════════════════════ -->
+  <section id="motion" class="section" aria-labelledby="motion-title">
+    <div class="section-label anim-up">05 · Motion &amp; Interação</div>
+    <h2 class="section-title anim-up" id="motion-title" style="animation-delay:.1s">Animações &amp; Transições</h2>
+
+    <!-- Animações de Entrada — staggered -->
+    <h3 class="anim-up"
+      style="font-family:'Switzer Medium',sans-serif;font-size:18px;letter-spacing:-.03em;color:var(--white);margin-bottom:20px">
+      Entrada com IntersectionObserver</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:48px"
+      id="stagger-demo" aria-label="Demo de animações de entrada">
+      <div class="motion-card anim-up" style="animation-delay:.05s">
+        <div class="motion-card-label">fadeSlideIn · .05s</div>
+        <p style="font-family:'Switzer Regular',sans-serif;font-size:13px;color:var(--zinc-500);line-height:1.6">
+          opacity:0→1 · translateY(32px)→0 · blur(8px)→0</p>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700);margin-top:8px">cubic-bezier(.16,1,.3,1) ·
+          0.9s</p>
+      </div>
+      <div class="motion-card anim-up" style="animation-delay:.2s">
+        <div class="motion-card-label">fadeSlideIn · .2s</div>
+        <p style="font-family:'Switzer Regular',sans-serif;font-size:13px;color:var(--zinc-500);line-height:1.6">Mesmo
+          keyframe, delay escalonado para criar cascata visual.</p>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700);margin-top:8px">animation-play-state: paused
+          → running</p>
+      </div>
+      <div class="motion-card anim-up" style="animation-delay:.35s">
+        <div class="motion-card-label">fadeSlideIn · .35s</div>
+        <p style="font-family:'Switzer Regular',sans-serif;font-size:13px;color:var(--zinc-500);line-height:1.6">
+          IntersectionObserver: threshold 0.1 · rootMargin −5%</p>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700);margin-top:8px">unobserve após trigger
+          (once:true)</p>
+      </div>
+      <div class="motion-card anim-left" style="animation-delay:.5s">
+        <div class="motion-card-label">fadeSlideInLeft · .5s</div>
+        <p style="font-family:'Switzer Regular',sans-serif;font-size:13px;color:var(--zinc-500);line-height:1.6">
+          translateX(-24px)→0 · blur(4px)→0 para painéis laterais.</p>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700);margin-top:8px">usado em colunas de texto /
+          CTAs</p>
+      </div>
+      <div class="motion-card anim-right" style="animation-delay:.65s">
+        <div class="motion-card-label">fadeSlideInRight · .65s</div>
+        <p style="font-family:'Switzer Regular',sans-serif;font-size:13px;color:var(--zinc-500);line-height:1.6">
+          translateX(24px)→0 para formulários e imagens à direita.</p>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700);margin-top:8px">usado em forms / project
+          images</p>
+      </div>
+      <div class="motion-card anim-scale" style="animation-delay:.8s">
+        <div class="motion-card-label">scaleIn · .8s</div>
+        <p style="font-family:'Switzer Regular',sans-serif;font-size:13px;color:var(--zinc-500);line-height:1.6">
+          scale(.85)→scale(1) para cards e modals pop-in.</p>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700);margin-top:8px">badges / pricing cards</p>
+      </div>
+    </div>
+
+    <!-- Hover effects -->
+    <h3 class="anim-up"
+      style="font-family:'Switzer Medium',sans-serif;font-size:18px;letter-spacing:-.03em;color:var(--white);margin-bottom:20px">
+      Hover &amp; Micro-Interações</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:48px">
+      <div class="motion-card anim-up spotlight-card" style="animation-delay:.05s;padding:28px;min-height:140px">
+        <div class="spotlight" id="spotlight1" aria-hidden="true"></div>
+        <div class="motion-card-label">Spotlight Mouse</div>
+        <p
+          style="font-family:'Switzer Regular',sans-serif;font-size:13px;color:var(--zinc-500);line-height:1.6;margin-top:8px">
+          Radial glow segue o mouse dentro do card.</p>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700);margin-top:8px">mousemove → translate via JS
+        </p>
+      </div>
+      <div class="motion-card anim-up"
+        style="animation-delay:.1s;overflow:hidden;position:relative;cursor:pointer;padding:28px;min-height:140px;transition:background .2s"
+        onmouseenter="this.style.background='rgba(255,255,255,.022)'" onmouseleave="this.style.background=''">
+        <div
+          style="position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--red);transform:translateX(-100%);transition:transform .18s cubic-bezier(.16,1,.3,1)"
+          class="hover-bar" aria-hidden="true"></div>
+        <div class="motion-card-label">Accent Bar Slide</div>
+        <p style="font-family:'Switzer Regular',sans-serif;font-size:13px;color:var(--zinc-500);line-height:1.6;margin-top:8px;transition:transform .3s cubic-bezier(.16,1,.3,1)"
+          class="hover-shift">Barra vermelha desliza da esquerda no hover.</p>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700);margin-top:8px">translateX(-100%)→0 · 180ms
+        </p>
+      </div>
+      <div class="motion-card anim-up"
+        style="animation-delay:.15s;cursor:pointer;padding:28px;min-height:140px;transition:border-color .4s,box-shadow .4s"
+        onmouseenter="this.style.borderColor='rgba(255,0,34,.5)';this.style.boxShadow='0 0 40px rgba(255,0,34,.08)'"
+        onmouseleave="this.style.borderColor='var(--border)';this.style.boxShadow=''">
+        <div class="motion-card-label">Border Glow Hover</div>
+        <p
+          style="font-family:'Switzer Regular',sans-serif;font-size:13px;color:var(--zinc-500);line-height:1.6;margin-top:8px">
+          border-color transita para rgba(255,0,34,.5) + glow.</p>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700);margin-top:8px">transition: all 400ms</p>
+      </div>
+      <div class="motion-card anim-up"
+        style="animation-delay:.2s;overflow:hidden;cursor:pointer;padding:28px;min-height:140px">
+        <div class="motion-card-label">Image Zoom (Project Card)</div>
+        <div style="overflow:hidden;height:80px;border-radius:4px"
+          onmouseenter="this.firstElementChild.style.transform='scale(1.09)'"
+          onmouseleave="this.firstElementChild.style.transform='scale(1)'">
+          <div
+            style="height:100%;background:linear-gradient(135deg,#1a0505,#3d0d0d);background-size:cover;transition:transform .65s cubic-bezier(.16,1,.3,1)">
+          </div>
+        </div>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700);margin-top:8px">scale(1.09) · 650ms ·
+          ease-out-expo</p>
+      </div>
+      <div class="motion-card anim-up"
+        style="animation-delay:.25s;cursor:pointer;padding:28px;min-height:140px;transition:transform .35s cubic-bezier(.16,1,.3,1)"
+        onmouseenter="this.style.transform='translateY(-4px)'" onmouseleave="this.style.transform=''">
+        <div class="motion-card-label">Float on Hover</div>
+        <p
+          style="font-family:'Switzer Regular',sans-serif;font-size:13px;color:var(--zinc-500);line-height:1.6;margin-top:8px">
+          translateY(-4px) · Pricing cards e project cards.</p>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700);margin-top:8px">transition: transform 350ms
+          ease</p>
+      </div>
+      <div class="motion-card anim-up" style="animation-delay:.3s;cursor:pointer;padding:28px;min-height:140px">
+        <div class="motion-card-label">Magnetic Button Effect</div>
+        <div style="display:flex;justify-content:center;margin-top:12px">
+          <button class="btn-primary" data-magnetic style="min-width:120px;justify-content:center">Hover aqui</button>
+        </div>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700);margin-top:12px">translate via mousemove ·
+          spring snap</p>
+      </div>
+    </div>
+
+    <!-- Easing Curves -->
+    <h3 class="anim-up"
+      style="font-family:'Switzer Medium',sans-serif;font-size:18px;letter-spacing:-.03em;color:var(--white);margin-bottom:20px">
+      Referência de Easings</h3>
+    <div class="anim-up" style="border:1px solid var(--border);margin-bottom:48px" role="table"
+      aria-label="Curvas de easing">
+      <div
+        style="display:grid;grid-template-columns:160px 280px 1fr;padding:14px 24px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.015);font-family:monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--zinc-600)"
+        role="row">
+        <div role="columnheader">Nome</div>
+        <div role="columnheader">Curva Bezier</div>
+        <div role="columnheader">Uso</div>
+      </div>
+      <div
+        style="display:grid;grid-template-columns:160px 280px 1fr;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.04);align-items:center"
+        onmouseenter="this.style.background='rgba(255,255,255,.015)'" onmouseleave="this.style.background=''"
+        role="row">
+        <span style="font-family:monospace;font-size:11px;color:var(--red)" role="cell">ease-out-expo</span>
+        <span style="font-family:monospace;font-size:11px;color:var(--white)"
+          role="cell">cubic-bezier(.16,1,.3,1)</span>
+        <span style="font-family:monospace;font-size:10px;color:var(--zinc-500)" role="cell">Enter animations · image
+          zoom · nav slide</span>
+      </div>
+      <div
+        style="display:grid;grid-template-columns:160px 280px 1fr;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.04);align-items:center"
+        onmouseenter="this.style.background='rgba(255,255,255,.015)'" onmouseleave="this.style.background=''"
+        role="row">
+        <span style="font-family:monospace;font-size:11px;color:var(--red)" role="cell">ease-snap</span>
+        <span style="font-family:monospace;font-size:11px;color:var(--white)"
+          role="cell">cubic-bezier(.23,1,.32,1)</span>
+        <span style="font-family:monospace;font-size:10px;color:var(--zinc-500)" role="cell">Cursor tracking · magnetic
+          snap</span>
+      </div>
+      <div
+        style="display:grid;grid-template-columns:160px 280px 1fr;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.04);align-items:center"
+        onmouseenter="this.style.background='rgba(255,255,255,.015)'" onmouseleave="this.style.background=''"
+        role="row">
+        <span style="font-family:monospace;font-size:11px;color:var(--red)" role="cell">glow-transition</span>
+        <span style="font-family:monospace;font-size:11px;color:var(--white)" role="cell">ease-in-out · 1200ms</span>
+        <span style="font-family:monospace;font-size:10px;color:var(--zinc-500)" role="cell">Btn aura glow fade · radial
+          swaps</span>
+      </div>
+      <div
+        style="display:grid;grid-template-columns:160px 280px 1fr;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.04);align-items:center"
+        onmouseenter="this.style.background='rgba(255,255,255,.015)'" onmouseleave="this.style.background=''"
+        role="row">
+        <span style="font-family:monospace;font-size:11px;color:var(--red)" role="cell">accent-slide</span>
+        <span style="font-family:monospace;font-size:11px;color:var(--white)" role="cell">ease · 180–200ms</span>
+        <span style="font-family:monospace;font-size:10px;color:var(--zinc-500)" role="cell">Cap bar · border fill ·
+          icon rotate</span>
+      </div>
+      <div style="display:grid;grid-template-columns:160px 280px 1fr;padding:14px 24px;align-items:center"
+        onmouseenter="this.style.background='rgba(255,255,255,.015)'" onmouseleave="this.style.background=''"
+        role="row">
+        <span style="font-family:monospace;font-size:11px;color:var(--red)" role="cell">conic-spin</span>
+        <span style="font-family:monospace;font-size:11px;color:var(--white)" role="cell">linear · 3–4s ·
+          infinite</span>
+        <span style="font-family:monospace;font-size:10px;color:var(--zinc-500)" role="cell">btn-aura (4s) · btn-spin
+          (3s)</span>
+      </div>
+    </div>
+
+  </section>
+
+  <hr class="divider" role="separator" />
+
+  <!-- ═══════════════════════════════════════════════════════════════
+     SECTION 06 — EFEITOS ESPECIAIS
+     ═══════════════════════════════════════════════════════════════ -->
+  <section id="effects" class="section" aria-labelledby="effects-title">
+    <div class="section-label anim-up">06 · Efeitos Especiais</div>
+    <h2 class="section-title anim-up" id="effects-title" style="animation-delay:.1s">Técnicas Avançadas de CSS &amp; JS
+    </h2>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:48px">
+
+      <!-- Progressive Blur Demo -->
+      <div class="motion-card anim-up"
+        style="animation-delay:.05s;padding:0;overflow:hidden;min-height:220px;position:relative">
+        <div
+          style="background:linear-gradient(180deg,rgba(255,0,34,.4) 0%,rgba(255,125,78,.3) 100%);height:220px;position:relative">
+          <div
+            style="position:absolute;inset-x:0;bottom:0;height:80%;background:linear-gradient(to top,var(--s1) 0%,transparent 100%)">
+          </div>
+          <!-- Blur layers mock -->
+          <div
+            style="position:absolute;inset-x:0;bottom:0;height:100%;backdrop-filter:blur(1px);mask:linear-gradient(to top,rgba(0,0,0,0) 0%,rgba(0,0,0,1) 20%,rgba(0,0,0,1) 40%,rgba(0,0,0,0) 60%);-webkit-mask:linear-gradient(to top,rgba(0,0,0,0) 0%,rgba(0,0,0,1) 20%,rgba(0,0,0,1) 40%,rgba(0,0,0,0) 60%)">
+          </div>
+        </div>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:20px">
+          <p
+            style="font-family:monospace;font-size:9px;color:var(--zinc-600);letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px">
+            Progressive Blur · 8 Layers</p>
+          <p style="font-family:'Switzer Regular',sans-serif;font-size:12px;color:var(--zinc-500)">
+            blur(.5→1→2→4→8→16→32→64px) com mask gradient escalonado</p>
+        </div>
+      </div>
+
+      <!-- Gradient Border -->
+      <div class="motion-card anim-up" style="animation-delay:.1s;position:relative;padding:28px" data-border>
+        <div class="motion-card-label">Gradient Border — mask-composite:exclude</div>
+        <p
+          style="font-family:'Switzer Regular',sans-serif;font-size:13px;color:var(--zinc-500);line-height:1.6;margin-top:8px">
+          Border via <code style="color:var(--red);font-size:11px">-webkit-mask-composite:xor</code> sobre padding:1px
+          gradiente.</p>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700);margin-top:8px">position:absolute; inset:0;
+          padding:1px; mask: content-box XOR border-box</p>
+      </div>
+
+      <!-- Shimmer sweep -->
+      <div class="motion-card anim-up"
+        style="animation-delay:.15s;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:180px">
+        <div class="motion-card-label" style="align-self:flex-start;width:100%">Shimmer Text Sweep</div>
+        <div class="shimmer" data-text="Scroll to explore" style="font-size:24px;margin-top:20px"
+          aria-label="Scroll to explore">Scroll to explore</div>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700);margin-top:16px">Shimmer sweep effect</p>
+      </div>
+
+      <!-- Conic spin border -->
+      <div class="motion-card anim-up"
+        style="animation-delay:.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:180px">
+        <div class="motion-card-label" style="align-self:flex-start;width:100%">Conic Border Spin · 3s</div>
+        <div style="position:relative;width:120px;height:120px;margin-top:20px" role="img"
+          aria-label="Animação de borda cônica">
+          <div style="position:absolute;inset:0;overflow:hidden">
+            <div
+              style="position:absolute;inset:-200%;animation:spinConic 3s linear infinite;background:conic-gradient(from 90deg at 50% 50%,transparent 0%,transparent 80%,var(--red) 100%)"
+              aria-hidden="true"></div>
+          </div>
+          <div
+            style="position:absolute;inset:1px;background:var(--s1);display:flex;align-items:center;justify-content:center">
+            <span style="font-family:monospace;font-size:10px;color:var(--red);letter-spacing:.16em">LIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero mask gradient -->
+      <div class="motion-card anim-up"
+        style="animation-delay:.25s;padding:0;overflow:hidden;min-height:200px;display:flex;flex-direction:column">
+        <div style="padding:16px 20px;border-bottom:1px solid var(--border)">
+          <div class="motion-card-label">Hero SVG Mask — framer-16c4q0v</div>
+        </div>
+        <div style="flex:1;position:relative">
+          <div
+            style="position:absolute;inset:0;background:linear-gradient(180deg,#ff030000 0%,#ff0022ad 60%,#ff7d4e 85%);-webkit-mask:url('https://framerusercontent.com/images/XJkFKYfJg9SiGrVSMFwaiNdkZo.svg?width=800&height=243') 50%/cover no-repeat;-webkit-mask-type:luminance;mask:url('https://framerusercontent.com/images/XJkFKYfJg9SiGrVSMFwaiNdkZo.svg?width=800&height=243') 50%/cover no-repeat luminance"
+            aria-hidden="true"></div>
+        </div>
+        <div style="padding:12px 20px">
+          <p style="font-family:monospace;font-size:9px;color:var(--zinc-700)">
+            linear-gradient(#ff030000→#ff0022ad→#ff7d4e) · mask:luminance SVG url</p>
+        </div>
+      </div>
+
+      <!-- Noise Grain -->
+      <div class="motion-card anim-up" style="animation-delay:.3s;position:relative;overflow:hidden;min-height:180px">
+        <div class="motion-card-label">Noise / Film Grain · SVG filter</div>
+        <div
+          style="position:absolute;inset:0;z-index:0;opacity:.06;background-image:url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E');background-size:256px;animation:bgNoise 8s steps(1) infinite"
+          aria-hidden="true"></div>
+        <div style="position:relative;z-index:1;margin-top:24px">
+          <p style="font-family:'Switzer Regular',sans-serif;font-size:13px;color:var(--zinc-500);line-height:1.6">SVG
+            feTurbulence + fractalNoise. Animado com bgNoise 8s steps(1).</p>
+          <p style="font-family:monospace;font-size:9px;color:var(--zinc-700);margin-top:8px">opacity:.03–.06 · overlay
+            sobre hero</p>
+        </div>
+      </div>
+
+      <!-- Marquee / Ticker -->
+      <div class="motion-card anim-up"
+        style="animation-delay:.35s;padding:0;overflow:hidden;min-height:180px;display:flex;flex-direction:column">
+        <div style="padding:16px 20px;border-bottom:1px solid var(--border)">
+          <div class="motion-card-label">Marquee Ticker · 28s linear infinite</div>
+        </div>
+        <div style="flex:1;display:flex;align-items:center">
+          <div class="marquee-wrap" style="border:none;padding:0;width:100%" aria-hidden="true">
+            <div class="marquee-track" style="animation-duration:12s">
+              <span class="marquee-item">Framer</span>
+              <span class="marquee-item">Switzer</span>
+              <span class="marquee-item">Motion</span>
+              <span class="marquee-item">Tokens</span>
+              <span class="marquee-item">Framer</span>
+              <span class="marquee-item">Switzer</span>
+              <span class="marquee-item">Motion</span>
+              <span class="marquee-item">Tokens</span>
+            </div>
+          </div>
+        </div>
+        <div style="padding:12px 20px">
+          <p style="font-family:monospace;font-size:9px;color:var(--zinc-700)">width:max-content · translateX(-50%) ·
+            mask: linear gradient lateral</p>
+        </div>
+      </div>
+
+      <!-- Counter Up -->
+      <div class="motion-card anim-up"
+        style="animation-delay:.4s;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:180px">
+        <div class="motion-card-label" style="align-self:flex-start;width:100%">Counter Up · IntersectionObserver</div>
+        <div style="display:flex;gap:32px;margin-top:24px">
+          <div style="text-align:center">
+            <div class="counter" data-target="46"
+              style="font-family:'Switzer Medium',sans-serif;font-size:48px;letter-spacing:-.04em;color:var(--white)">0
+            </div>
+            <p style="font-family:monospace;font-size:9px;color:var(--zinc-600);letter-spacing:.12em;margin-top:4px">
+              COMPONENTS</p>
+          </div>
+          <div style="text-align:center">
+            <div class="counter" data-target="13"
+              style="font-family:'Switzer Medium',sans-serif;font-size:48px;letter-spacing:-.04em;color:var(--white)">0
+            </div>
+            <p style="font-family:monospace;font-size:9px;color:var(--zinc-600);letter-spacing:.12em;margin-top:4px">
+              KEYFRAMES</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typewriter -->
+      <div class="motion-card anim-up"
+        style="animation-delay:.45s;display:flex;flex-direction:column;justify-content:center;min-height:180px">
+        <div class="motion-card-label">Typewriter + Cursor Blink</div>
+        <div style="margin-top:20px">
+          <span id="typewriter-demo"
+            style="font-family:'Switzer Medium',sans-serif;font-size:22px;color:var(--white);letter-spacing:-.03em"></span><span
+            style="animation:blink 1s step-end infinite;color:var(--red);font-size:24px" aria-hidden="true">|</span>
+        </div>
+        <p style="font-family:monospace;font-size:9px;color:var(--zinc-700);margin-top:16px">requestAnimationFrame ·
+          char-by-char · 80ms interval</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <hr class="divider" role="separator" />
+
+  <!-- ═══════════════════════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-top">
+      <div class="footer-col-main">
+        <a href="#hero" class="ds-nav-logo" style="margin-bottom:16px;display:inline-flex">
+          <div class="logo-grid" aria-hidden="true">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+          <span class="logo-wordmark">midu.design</span>
+        </a>
+        <p class="footer-desc">Nós desenhamos e construímos sites e produtos digitais que ajudam startups a se destacar
+          e converter.</p>
+      </div>
+      <div class="footer-col-nav">
+        <nav aria-label="Serviços">
+          <div class="footer-nav-title">Serviços</div>
+          <a href="#" class="footer-nav-link">UI/UX Design</a>
+          <a href="#" class="footer-nav-link">Web Development</a>
+          <a href="#" class="footer-nav-link">Branding</a>
+          <a href="#" class="footer-nav-link">Framer Sites</a>
+        </nav>
+        <nav aria-label="Design System">
+          <div class="footer-nav-title">Design System</div>
+          <a href="#tokens" class="footer-nav-link">Tokens</a>
+          <a href="#typography" class="footer-nav-link">Tipografia</a>
+          <a href="#components" class="footer-nav-link">Componentes</a>
+          <a href="#effects" class="footer-nav-link">Efeitos</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">Midu Studio Design System · v2.0 · 2026</p>
+      <div class="footer-live" aria-label="Sistema ao vivo">
+        <div class="footer-live-dot" aria-hidden="true"></div>
+        <span>LIVE DOCUMENTATION</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+     JAVASCRIPT — todos os efeitos
+     ═══════════════════════════════════════════════════════════════ -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ── 1. CURSOR PERSONALIZADO ──────────────────────────────────
+      const dot = document.getElementById('cursor-dot');
+      const ring = document.getElementById('cursor-ring');
+      let mx = 0, my = 0, rx = 0, ry = 0, raf;
+
+      document.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.left = mx + 'px';
+        dot.style.top = my + 'px';
+        if (!raf) raf = requestAnimationFrame(lerpRing);
+      });
+
+      function lerpRing() {
+        rx += (mx - rx) * .14;
+        ry += (my - ry) * .14;
+        ring.style.left = rx + 'px';
+        ring.style.top = ry + 'px';
+        raf = requestAnimationFrame(lerpRing);
+      }
+
+      document.querySelectorAll('a, button, [data-magnetic], .cap-row, .swatch, .project-card').forEach(el => {
+        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+      });
+
+      // ── 2. NAVBAR SCROLL (nav-real) ─────────────────────────────
+      // O nav-real não tem classe scrolled, mas podemos adicionar comportamentos futuros
+      // ds-nav legado mantido para compatibilidade com seções DS internas
+      const navReal = document.getElementById('nav-real');
+
+      // ── 3. CANVAS HERO — simula gradientshader-nine.vercel.app ───
+      // framer-6wm5ee: WebGL shader animado com fundo #050505 e glow vermelho vivo
+      // O shader original gera um glow que vai de quase-branco no centro para vermelho nas bordas
+      // O texto DESIGN (mix-blend-mode:darken) fica sobre esse glow = aparece vermelho brilhante
+      (function () {
+        const canvas = document.getElementById('hero-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        function resize() {
+          canvas.width = canvas.offsetWidth || window.innerWidth;
+          canvas.height = canvas.offsetHeight || window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        function draw(t) {
+          const w = canvas.width, h = canvas.height;
+
+          // ── 1. FUNDO PRETO ──────────────────────────────────────────
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.fillStyle = '#050505';
+          ctx.fillRect(0, 0, w, h);
+
+          // ── 2. CAMPO VERMELHO SOLIDO (LINEAR) ───────────────────────
+          // Abaixamos o gradiente para diminuir a altura total do brilho
+          const gField = ctx.createLinearGradient(0, 0, 0, h);
+          gField.addColorStop(0.00, 'rgba(  0,  0,  0, 0.00)'); // preto no topo
+          gField.addColorStop(0.45, 'rgba(  0,  0,  0, 0.00)'); // preto desce até 45%
+          gField.addColorStop(0.55, 'rgba( 55,  0,  4, 0.48)'); // inicia transição
+          gField.addColorStop(0.65, 'rgba(160,  0, 11, 0.93)'); // quase pleno
+          gField.addColorStop(0.75, 'rgba(205,  0, 14, 1.00)'); // pleno mais abaixo
+          gField.addColorStop(1.00, 'rgba(210,  0, 15, 1.00)'); // até o fundo
+          ctx.fillStyle = gField;
+          ctx.fillRect(0, 0, w, h);
+
+          // ── 3. ONDA DE LUZ (HOT-SPOT) ATRÁS DAS LETRAS ──────────────
+          // Esta onda varre da esquerda para a direita, iluminando o fundo.
+          // A máscara do CSS (`mix-blend-mode` e gradiente transparente) permite
+          // que essa luz do canvas vaze pelo texto "BLANCO", revelando-o.
+          ctx.globalCompositeOperation = 'screen';
+
+          // Ciclo de ~12s para ir e voltar
+          const phase = t * 0.000524;
+          const sweepX = w * (0.10 + 0.80 * (Math.sin(phase) + 1) * 0.5);
+
+          // Centro da onda: rebaixado para 65% da altura para não vazar muito no topo
+          const sweepY = h * 0.65;
+
+          // Tamanho grande para um glow macio
+          const rHot = w * 0.65;
+
+          ctx.save();
+          // Escala vertical para achatar a luz (onda larga em vez de bola)
+          const scaleY = 0.40;
+          ctx.scale(1, scaleY);
+
+          // O centro em Y no espaço transformado é sweepY / scaleY
+          const adjY = sweepY / scaleY;
+
+          const gHot = ctx.createRadialGradient(sweepX, adjY, 0, sweepX, adjY, rHot);
+          // Cores: Camuflado como vermelho vivo, sem centro branco/rosa
+          gHot.addColorStop(0.00, 'rgba(255,  25,  25, 0.65)'); // Vermelho vivo no centro
+          gHot.addColorStop(0.20, 'rgba(220,  10,  15, 0.45)'); // Transição suave
+          gHot.addColorStop(0.45, 'rgba(180,   0,  10, 0.15)'); // Desbotando no vermelho escuro
+          gHot.addColorStop(0.70, 'rgba( 80,   0,   5, 0.02)');
+          gHot.addColorStop(1.00, 'rgba(  0,   0,   0, 0.00)');
+
+          ctx.fillStyle = gHot;
+          // Preenche toda a área visível do canvas afetada pela escala
+          ctx.fillRect(0, 0, w, h / scaleY);
+          ctx.restore();
+
+          // ── 4. VINHETA TOPO ─────────────────────────────────────────
+          // Escurece o topo para que o nav seja legível e os topos das letras
+          // desapareçam no escuro (como no original onde MIDU some no topo).
+          ctx.globalCompositeOperation = 'source-over';
+          const vinTop = ctx.createLinearGradient(0, 0, 0, h * 0.60);
+          vinTop.addColorStop(0.00, 'rgba(0,0,0,0.98)');
+          vinTop.addColorStop(0.28, 'rgba(0,0,0,0.90)');
+          vinTop.addColorStop(0.55, 'rgba(0,0,0,0.40)');
+          vinTop.addColorStop(0.80, 'rgba(0,0,0,0.05)');
+          vinTop.addColorStop(1.00, 'rgba(0,0,0,0.00)');
+          ctx.fillStyle = vinTop;
+          ctx.fillRect(0, 0, w, h);
+
+          // ── 5. VINHETAS LATERAIS ─────────────────────────────────────
+          const vinL = ctx.createLinearGradient(0, 0, w * 0.16, 0);
+          vinL.addColorStop(0, 'rgba(0,0,0,0.95)');
+          vinL.addColorStop(1, 'rgba(0,0,0,0.00)');
+          ctx.fillStyle = vinL;
+          ctx.fillRect(0, 0, w, h);
+
+          const vinR = ctx.createLinearGradient(w, 0, w * 0.84, 0);
+          vinR.addColorStop(0, 'rgba(0,0,0,0.95)');
+          vinR.addColorStop(1, 'rgba(0,0,0,0.00)');
+          ctx.fillStyle = vinR;
+          ctx.fillRect(0, 0, w, h);
+
+          requestAnimationFrame(draw);
+        }
+        requestAnimationFrame(draw);
+      })();
+
+
+
+      // ── 4. LIVE CLOCK — framer-1e55vad LocalTime ─────────────────
+      // Site usa "04:02 AM London, UK" — relógio de Londres em tempo real
+      function updateClock() {
+        const clockEl = document.getElementById('hero-clock');
+        if (!clockEl) return;
+        const now = new Date();
+        // Hora de Londres (Europe/London)
+        const londonTime = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Europe/London',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true
+        }).format(now);
+        clockEl.textContent = londonTime + ' London, UK';
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // ── 5. WORD-BY-WORD REVEAL — cada .hero-word ─────────────────
+      // framer-1ysvzdf: opacity:0.001; filter:blur(4px); translateY(10px) por palavra
+      // Stagger: cada palavra recebe delay incremental
+      (function () {
+        const words = document.querySelectorAll('.hero-word');
+        if (!words.length) return;
+        // Após 800ms (tempo da animação de entrada do hero), revela palavra a palavra
+        words.forEach((w, i) => {
+          setTimeout(() => {
+            w.classList.add('revealed');
+          }, 800 + i * 55);
+        });
+      })();
+
+      // ── 6. MENU PILL — framer-c857R expand/collapse ───────────────
+      // framer-v-o216q9: ao clicar, pill expande para MenuList com nav links + thumbnails
+      (function () {
+        const pill = document.getElementById('menu-pill');
+        const trigger = document.getElementById('menu-pill-trigger');
+        if (!pill || !trigger) return;
+
+        trigger.addEventListener('click', () => {
+          const isOpen = pill.classList.toggle('open');
+          trigger.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Fechar ao clicar fora
+        document.addEventListener('click', (e) => {
+          if (!pill.contains(e.target)) {
+            pill.classList.remove('open');
+            trigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        // Fechar ao pressionar Escape
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            pill.classList.remove('open');
+            trigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        // Fechar ao clicar em um menu-item
+        pill.querySelectorAll('.menu-item').forEach(item => {
+          item.addEventListener('click', () => {
+            setTimeout(() => {
+              pill.classList.remove('open');
+              trigger.setAttribute('aria-expanded', 'false');
+            }, 300);
+          });
+        });
+      })();
+
+
+
+      // ── 3. IntersectionObserver — .anim-* ───────────────────────
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+          if (e.isIntersecting) {
+            const delay = e.target.style.animationDelay || '0s';
+            e.target.classList.add('in-view');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+
+      document.querySelectorAll('.anim-up,.anim-left,.anim-right,.anim-scale,.anim-rotate')
+        .forEach(el => io.observe(el));
+
+      // ── 4. COUNTER UP ───────────────────────────────────────────
+      const counterIO = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          const el = e.target;
+          const target = parseInt(el.dataset.target, 10);
+          const dur = 1200;
+          const start = performance.now();
+          counterIO.unobserve(el);
+          function tick(now) {
+            const t = Math.min((now - start) / dur, 1);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = Math.round(eased * target);
+            if (t < 1) requestAnimationFrame(tick);
+            else el.textContent = target;
+          }
+          requestAnimationFrame(tick);
+        });
+      }, { threshold: 0.5 });
+
+      document.querySelectorAll('.counter').forEach(el => counterIO.observe(el));
+
+      // ── 5. MAGNETIC BUTTONS ─────────────────────────────────────
+      document.querySelectorAll('[data-magnetic]').forEach(btn => {
+        let animId;
+        let tx = 0, ty = 0;
+
+        btn.addEventListener('mousemove', e => {
+          const r = btn.getBoundingClientRect();
+          const cx = r.left + r.width / 2;
+          const cy = r.top + r.height / 2;
+          const dx = e.clientX - cx;
+          const dy = e.clientY - cy;
+          tx = dx * .28; ty = dy * .28;
+          cancelAnimationFrame(animId);
+          animId = requestAnimationFrame(() => {
+            btn.style.transform = `translate(${tx}px, ${ty}px)`;
+          });
+        });
+
+        btn.addEventListener('mouseleave', () => {
+          const snapTo = () => {
+            tx *= .78; ty *= .78;
+            btn.style.transform = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px)`;
+            if (Math.abs(tx) > .1 || Math.abs(ty) > .1) animId = requestAnimationFrame(snapTo);
+            else btn.style.transform = '';
+          };
+          cancelAnimationFrame(animId);
+          animId = requestAnimationFrame(snapTo);
+        });
+      });
+
+      // ── 6. SPOTLIGHT MOUSE TRACKING ─────────────────────────────
+      document.querySelectorAll('.spotlight-card').forEach(card => {
+        const spot = card.querySelector('.spotlight');
+        if (!spot) return;
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          spot.style.left = (e.clientX - r.left) + 'px';
+          spot.style.top = (e.clientY - r.top) + 'px';
+        });
+      });
+
+      // ── 7. HOVER BAR + TEXT SHIFT ───────────────────────────────
+      document.querySelectorAll('.motion-card').forEach(card => {
+        const bar = card.querySelector('.hover-bar');
+        const shift = card.querySelector('.hover-shift');
+        if (bar) {
+          card.addEventListener('mouseenter', () => bar.style.transform = 'translateX(0)');
+          card.addEventListener('mouseleave', () => bar.style.transform = 'translateX(-100%)');
+        }
+        if (shift) {
+          card.addEventListener('mouseenter', () => shift.style.transform = 'translateX(6px)');
+          card.addEventListener('mouseleave', () => shift.style.transform = '');
+        }
+      });
+
+      // ── 8. FEATURE TAB SWITCHER ─────────────────────────────────
+      const tabTexts = {
+        type: 'Sistema construído sobre Switzer (9 variações) + PP Neue Montreal + Instrument Serif, com escala tipográfica extraída diretamente do Framer SSR.',
+        color: 'Paleta: #050505 (bg), #ff0022 (red), #ff7d4e (orange), #0d0d0d–#1c1c1c (surfaces). Gradiente hero: linear-gradient(#ff030000→#ff0022ad→#ff7d4e).',
+        motion: 'IntersectionObserver + CSS animations com cubic-bezier(.16,1,.3,1). Conic spin 3–4s para btns. Progressive blur de 8 camadas. Magnetic cursor.',
+        layout: 'Framer flex layouts: lacihg (flex:1 0 0) + pjal3f (34%). Nav: padding:25px 40px. Breakpoints: 810/1280/1920px. Gap padrão: 80px.'
+      };
+
+      window.setTab = function (el, key) {
+        document.querySelectorAll('.ftab').forEach(t => {
+          t.style.background = 'transparent';
+          t.style.color = 'var(--zinc-500)';
+          t.style.fontFamily = "'Switzer Regular',sans-serif";
+          t.style.fontSize = '10px';
+        });
+        el.style.background = 'rgba(255,0,34,.15)';
+        el.style.color = 'var(--red)';
+        el.style.fontFamily = "'Switzer Medium',sans-serif";
+        el.style.fontSize = '10px';
+        const txt = document.getElementById('ftab-text');
+        if (txt) {
+          txt.style.opacity = '0';
+          txt.style.transform = 'translateY(4px)';
+          setTimeout(() => {
+            txt.textContent = tabTexts[key] || '';
+            txt.style.transition = 'opacity .25s, transform .25s';
+            txt.style.opacity = '1';
+            txt.style.transform = '';
+          }, 160);
+        }
+      };
+
+      // Init tab styling
+      const firstTab = document.querySelector('.ftab');
+      if (firstTab) {
+        firstTab.style.background = 'rgba(255,0,34,.15)';
+        firstTab.style.color = 'var(--red)';
+        firstTab.style.fontFamily = "'Switzer Medium',sans-serif";
+        firstTab.style.fontSize = '10px';
+        document.querySelectorAll('.ftab:not(:first-child)').forEach(t => {
+          t.style.color = 'var(--zinc-500)';
+          t.style.fontFamily = "'Switzer Regular',sans-serif";
+          t.style.fontSize = '10px';
+        });
+      }
+
+      // ── 9. TYPEWRITER ───────────────────────────────────────────
+      const twEl = document.getElementById('typewriter-demo');
+      if (twEl) {
+        const phrases = ['Design de precisão', 'Pattern Library', 'Switzer Typeface', 'Motion & Interação'];
+        let pi = 0, ci = 0, deleting = false;
+        function type() {
+          const current = phrases[pi];
+          if (!deleting) {
+            twEl.textContent = current.slice(0, ++ci);
+            if (ci === current.length) { deleting = true; setTimeout(type, 1800); return; }
+            setTimeout(type, 80);
+          } else {
+            twEl.textContent = current.slice(0, --ci);
+            if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; setTimeout(type, 400); return; }
+            setTimeout(type, 40);
+          }
+        }
+        setTimeout(type, 1200);
+      }
+
+      // ── 10. SMOOTH HASH SCROLL ──────────────────────────────────
+      document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', e => {
+          const id = link.getAttribute('href').slice(1);
+          const target = document.getElementById(id);
+          if (!target) return;
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // ── 11. FIELD LINE FOCUS ────────────────────────────────────
+      document.querySelectorAll('.field-input').forEach(input => {
+        const line = input.parentElement.querySelector('.field-line');
+        if (!line) return;
+        input.addEventListener('focus', () => line.style.width = '100%');
+        input.addEventListener('blur', () => { if (!input.value) line.style.width = '0' });
+      });
+
+      // Force focused demo input
+      const focusedDemo = document.getElementById('demo-input-focus');
+      if (focusedDemo) focusedDemo.focus();
+
+    })();
+  </script>
+
+</body>
+
+</html>
